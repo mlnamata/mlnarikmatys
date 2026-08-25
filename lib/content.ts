@@ -77,9 +77,45 @@ export const AWARDS = [
     note: "Ocenění za ambiciózní technologický projekt.",
   },
   {
+    name: "Intel AI Global Impact Festival",
+    kind: "Vítězové za střední Evropu",
+    note: "Ocenění v globálním finále mezi 109 vybranými projekty, kategorie 18+.",
+  },
+  {
     name: "SOČ",
     kind: "Obhajoba práce",
     note: "Odborná obhajoba výzkumné a vývojové práce.",
+  },
+] as const;
+
+/**
+ * Press coverage of the Hope To See project. The team is what most outlets
+ * name rather than individual members — kept factual on purpose, the section
+ * is titled accordingly.
+ */
+export const PRESS = [
+  {
+    outlet: "Forbes",
+    title:
+      "Co dokáže český středoškolák s touhou pomoci? Vytvoří AI brýle pro slabozraké",
+    url: "https://forbes.cz/co-dokaze-cesky-stredoskolak-s-touhou-pomoci-vytvori-ai-bryle-pro-slabozrake/",
+    date: "2025",
+    note: "Portrét projektu AI brýlí pro slabozraké.",
+  },
+  {
+    outlet: "CzechCrunch",
+    title:
+      "Středoškoláci vyrábí chytré brýle pro slabozraké. V růstu nás brzdí maturita, říká šéf startupu",
+    url: "https://cc.cz/stredoskolaci-vyrabi-chytre-bryle-pro-slabozrake-v-rustu-nas-brzdi-maturita-rika-sef-startupu/",
+    date: "2025-10-19",
+    note: "Brýle kombinují AI s kostním vedením zvuku za zlomek ceny konkurence.",
+  },
+  {
+    outlet: "Plzeňský deník",
+    title: "Světoznámá firma ocenila plzeňské středoškoláky za chytré brýle pro nevidomé",
+    url: "https://plzensky.denik.cz/zpravy-region/plzen-gymnazium-stredni-skola-uspech-festival-intel-umela-inteligence/",
+    date: "2025-12-10",
+    note: "Ocenění Intelu na AI Global Impact Festivalu — finále mezi 109 projekty.",
   },
 ] as const;
 
@@ -242,7 +278,7 @@ export const BIO = {
     "Matyáš Mlnařík je český vývojář a hardwarový inženýr. Staví webové aplikace v Next.js a Supabase a zároveň navrhuje elektroniku, píše firmware v jazyce C a staví CNC a laserové stroje.",
   paragraphs: [
     "Matyáš Mlnařík je vývojář a hardwarový inženýr z České republiky. Pracuje na obou stranách jednoho systému — na softwaru, který produkt řídí, i na fyzickém stroji, který musí držet toleranci. Weby staví v Next.js, Reactu a Supabase, hardware navrhuje od schématu přes osazení desky až po firmware v jazyce C.",
-    "Nejvýraznějším projektem je Hope To See, kde měl na starosti kompletní hardwarovou část — návrh a stavbu elektroniky, firmware a technickou obhajobu před porotami. Projekt získal několik národních ocenění, mimo jiné Českou hlavičku, vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow a ocenění Moonshot Awards.",
+    "Nejvýraznějším projektem je Hope To See, kde měl na starosti kompletní hardwarovou část — návrh a stavbu elektroniky, firmware a technickou obhajobu před porotami. Projekt získal několik národních ocenění — Českou hlavičku, vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow a Moonshot Awards — a v globálním finále Intel AI Global Impact Festivalu vyhrál za střední Evropu. Psaly o něm Forbes, CzechCrunch i Plzeňský deník.",
     "Vedle vývoje staví vlastní CNC routery, laserové gravírky a pásové pily, pracuje s ocelí a masivním dřevem a věnuje se architektonické a rozpočtové analýze historických objektů. AI používá jako nástroj ve workflow — Cursor, Claude Code a lokální modely přes Ollama — s tím, že review vždy zůstává na člověku.",
   ],
   /** Machine-readable facts, rendered as a definition list. */
@@ -275,7 +311,11 @@ export const FAQ = [
   },
   {
     q: "Jaká ocenění Matyáš Mlnařík získal?",
-    a: "Česká hlavička (národní ocenění za technický a vědecký talent), vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow, ocenění Moonshot Awards a obhajoba práce v SOČ.",
+    a: "Česká hlavička (národní ocenění za technický a vědecký talent), vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow, ocenění Moonshot Awards, vítězství za střední Evropu na Intel AI Global Impact Festivalu a obhajoba práce v SOČ.",
+  },
+  {
+    q: "Psala o Matyáši Mlnaříkovi média?",
+    a: "O projektu Hope To See, kde Matyáš Mlnařík vedl hardware a firmware, psaly Forbes, CzechCrunch a Plzeňský deník. Tým také vyhrál za střední Evropu v globálním finále Intel AI Global Impact Festivalu.",
   },
   {
     q: "Jaké technologie Matyáš Mlnařík používá?",

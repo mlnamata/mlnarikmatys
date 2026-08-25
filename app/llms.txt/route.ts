@@ -3,6 +3,7 @@ import {
   BIO,
   FAQ,
   PHOTOS,
+  PRESS,
   PROFILE,
   PROFILE_PATH,
   SITE_URL,
@@ -35,6 +36,9 @@ export function GET() {
     ...BIO.paragraphs.flatMap((p) => [p, ""]),
     "## Ocenění",
     ...AWARDS.map((a) => `- ${a.name} (${a.kind}) — ${a.note}`),
+    "",
+    "## Média o projektu Hope To See",
+    ...PRESS.map((a) => `- ${a.outlet} (${a.date}): ${a.title} — ${a.url}`),
     "",
     "## Technologie",
     ...STACK_GROUPS.flatMap((g) => [

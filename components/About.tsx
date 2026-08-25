@@ -1,6 +1,7 @@
 import { BIO, FAQ, PROFILE, PROFILE_PATH } from "@/lib/content";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Reveal from "@/components/ui/Reveal";
+import Press from "@/components/Press";
 
 /**
  * The profile section — prose bio and explicit Q&A, no imagery.
@@ -57,6 +58,17 @@ export default function About() {
                 </div>
               ))}
             </dl>
+          </Reveal>
+        </div>
+
+        <div className="mt-16">
+          <Reveal>
+            <h3 className="display text-[clamp(1.6rem,3.4vw,2.4rem)] text-chalk">
+              Psali o nás
+            </h3>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <Press className="mt-8" />
           </Reveal>
         </div>
 

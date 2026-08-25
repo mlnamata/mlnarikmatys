@@ -3,6 +3,7 @@ import {
   BIO,
   FAQ,
   PHOTOS,
+  PRESS,
   PROFILE,
   PROFILE_PATH,
   SITE_URL,
@@ -59,12 +60,7 @@ const graph = {
         ...STACK_GROUPS.map((g) => g.title),
       ],
       award: AWARDS.map((a) => `${a.name} — ${a.kind}`),
-      worksFor: {
-        "@type": "Organization",
-        name: "Hope To See",
-        description:
-          "Oceněný technologický projekt — Matyáš Mlnařík vedl hardware a firmware.",
-      },
+      memberOf: { "@id": `${SITE_URL}/#hopetosee` },
       mainEntityOfPage: { "@id": `${PROFILE_URL}/#profilepage` },
       subjectOf: { "@id": `${PROFILE_URL}/#profilepage` },
     },
@@ -100,6 +96,28 @@ const graph = {
       image: images,
       dateModified: new Date().toISOString().slice(0, 10),
     },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#hopetosee`,
+      name: "Hope To See",
+      description:
+        "Chytré brýle pro slabozraké — oceněný technologický projekt. Matyáš Mlnařík vedl hardware a firmware.",
+      member: { "@id": `${SITE_URL}/#person` },
+      subjectOf: PRESS.map((item) => ({ "@id": item.url })),
+    },
+    ...PRESS.map((item) => ({
+      "@type": "NewsArticle",
+      "@id": item.url,
+      url: item.url,
+      headline: item.title,
+      datePublished: item.date,
+      inLanguage: "cs-CZ",
+      isBasedOn: item.url,
+      /* The articles cover the project and the team; only mark what they
+         actually name, and let memberOf carry the link to the person. */
+      about: { "@id": `${SITE_URL}/#hopetosee` },
+      publisher: { "@type": "Organization", name: item.outlet },
+    })),
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/#faq`,

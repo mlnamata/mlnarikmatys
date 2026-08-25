@@ -12,6 +12,7 @@ import {
   STACK_GROUPS,
 } from "@/lib/content";
 import Logo from "@/components/ui/Logo";
+import Press from "@/components/Press";
 import CzechFlag from "@/components/ui/CzechFlag";
 
 const TITLE = `Kdo je ${PROFILE.name}?`;
@@ -145,6 +146,17 @@ export default function ProfilePage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="media" className="mt-16">
+          <h2 id="media" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
+            Psali o nás
+          </h2>
+          <p className="lead mt-4">
+            Mediální pokrytí projektu Hope To See, kde měl Matyáš Mlnařík na
+            starosti hardware a firmware.
+          </p>
+          <Press className="mt-7" />
         </section>
 
         <section aria-labelledby="technologie" className="mt-16">
