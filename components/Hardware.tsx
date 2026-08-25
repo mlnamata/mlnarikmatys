@@ -3,63 +3,55 @@
 import { motion } from "framer-motion";
 import { HARDWARE } from "@/lib/content";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Reveal from "@/components/ui/Reveal";
 
 export default function Hardware() {
   return (
-    <section
-      id="hardware"
-      className="relative border-t border-line bg-void py-24 sm:py-32"
-    >
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-25" />
-
-      <div className="shell relative">
+    <section id="hardware" className="relative py-20 sm:py-28">
+      <div className="shell">
         <SectionHeader
-          num="03"
-          eyebrow="Hardware · Manufacturing · Engineering"
-          title="Machines"
-          lead="Fyzická část práce: stavba strojů, výroba z oceli a dřeva, a datová analýza historických objektů."
+          num="04"
+          eyebrow="Hardware a výroba"
+          title="Stroje"
+          lead="Fyzická část práce: stavba strojů, výroba z oceli a dřeva a datová analýza historických objektů."
         />
 
-        <div className="mt-14 grid gap-px bg-line lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {HARDWARE.map((block, i) => (
             <motion.article
               key={block.num}
-              data-magnetic
-              data-cursor={block.num}
-              initial={{ opacity: 0, y: 48 }}
+              initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative flex flex-col bg-concrete p-7 transition-colors duration-500 ease-brutal hover:bg-steel sm:p-9"
+              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="card card-flip group flex flex-col p-7 sm:p-8"
             >
-              <span
-                aria-hidden
-                className="absolute left-0 top-0 h-0 w-px bg-electric transition-all duration-700 ease-brutal group-hover:h-full"
-              />
-
-              <div className="flex items-baseline justify-between">
-                <span className="display text-[13vw] leading-none text-line transition-colors duration-500 group-hover:text-electric/25 sm:text-[4vw] lg:text-[min(3vw,4rem)]">
+              <div className="flex items-center justify-between gap-4">
+                <span className="display stroke-text text-5xl transition-all duration-500 group-hover:[-webkit-text-stroke-color:#08090C]">
                   {block.num}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-wide2 text-electric">
+                <span className="rounded-full border border-line px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-wide2 text-smoke transition-colors duration-500 group-hover:border-night/25 group-hover:text-night/70">
                   {block.tag}
                 </span>
               </div>
 
-              <h3 className="display mt-10 text-[7vw] leading-[1.02] text-bone sm:text-[min(2.6vw,2.4rem)] lg:text-[min(1.5vw,1.9rem)]">
+              <h3 className="display mt-8 text-balance text-[clamp(1.6rem,3vw,2rem)] text-chalk transition-colors duration-500 group-hover:text-night lg:min-h-[3.6rem]">
                 {block.title}
               </h3>
 
-              <p className="mt-5 text-sm leading-relaxed text-ash">{block.body}</p>
+              <p className="mt-4 text-[15px] leading-[1.7] text-smoke transition-colors duration-500 group-hover:text-night/80">
+                {block.body}
+              </p>
 
-              <ul className="mt-8 space-y-px border-t border-line pt-6">
+              <ul className="mt-7 space-y-2.5 border-t border-line pt-6 transition-colors duration-500 group-hover:border-night/20">
                 {block.items.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 py-2 font-mono text-[11px] text-bone transition-colors duration-300 hover:text-electric"
+                    className="flex items-start gap-3 text-[15px] text-chalk transition-colors duration-500 group-hover:text-night"
                   >
-                    <span className="h-0.5 w-4 bg-electric" />
+                    <span
+                      aria-hidden
+                      className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-neon transition-colors duration-500 group-hover:bg-night"
+                    />
                     {item}
                   </li>
                 ))}
@@ -67,7 +59,6 @@ export default function Hardware() {
             </motion.article>
           ))}
         </div>
-
       </div>
     </section>
   );

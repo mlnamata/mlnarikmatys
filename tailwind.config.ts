@@ -9,54 +9,57 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: "#000000",
-        concrete: "#070707",
-        steel: "#0E0E0E",
-        iron: "#161616",
-        line: "#1F1F1F",
-        ash: "#7A7A7A",
-        bone: "#EDEDED",
-        electric: {
-          DEFAULT: "#00E5FF",
-          deep: "#0055FF",
-          dim: "#0B7C8C",
-          ghost: "rgba(0, 229, 255, 0.08)",
+        night: "#08090C",
+        carbon: "#0E1015",
+        steel: "#14171E",
+        line: "#23262F",
+        smoke: "#8E95A3",
+        chalk: "#F3F5F9",
+        /* Neon blue carries the whole brand — it must read on black and as a
+           background with black text sitting on it. */
+        neon: {
+          DEFAULT: "#00A3FF",
+          bright: "#5CC8FF",
+          deep: "#0057FF",
         },
       },
       fontFamily: {
         display: ["var(--font-display)", "Impact", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        signature: ["var(--font-signature)", "cursive"],
       },
       letterSpacing: {
-        brutal: "-0.06em",
-        wide2: "0.35em",
+        tight2: "-0.02em",
+        wide2: "0.16em",
       },
       transitionTimingFunction: {
-        brutal: "cubic-bezier(0.16, 1, 0.3, 1)",
+        soft: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      maxWidth: {
+        measure: "66ch",
+      },
+      boxShadow: {
+        neon: "0 20px 60px -20px rgba(0, 163, 255, 0.55)",
+        "neon-sm": "0 12px 36px -14px rgba(0, 163, 255, 0.5)",
       },
       keyframes: {
-        scanline: {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(100vh)" },
-        },
-        blink: {
-          "0%, 49%": { opacity: "1" },
-          "50%, 100%": { opacity: "0" },
-        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        pulseLine: {
-          "0%, 100%": { opacity: "0.15" },
-          "50%": { opacity: "0.6" },
+        marqueeReverse: {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
+        },
+        ping2: {
+          "0%": { transform: "scale(1)", opacity: "0.7" },
+          "70%, 100%": { transform: "scale(2.4)", opacity: "0" },
         },
       },
       animation: {
-        scanline: "scanline 7s linear infinite",
-        blink: "blink 1.05s step-end infinite",
-        marquee: "marquee 28s linear infinite",
-        pulseLine: "pulseLine 4s ease-in-out infinite",
+        marquee: "marquee 38s linear infinite",
+        "marquee-reverse": "marqueeReverse 38s linear infinite",
+        ping2: "ping2 2.6s cubic-bezier(0, 0, 0.2, 1) infinite",
       },
     },
   },

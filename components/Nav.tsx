@@ -3,16 +3,18 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { PROFILE, SECTIONS } from "@/lib/content";
+import Logo from "@/components/ui/Logo";
+import CzechFlag from "@/components/ui/CzechFlag";
 
 export default function Nav() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
-    stiffness: 180,
+    stiffness: 160,
     damping: 30,
     restDelta: 0.001,
   });
 
-  const [active, setActive] = useState<string>("index");
+  const [active, setActive] = useState<string>("uvod");
 
   useEffect(() => {
     const targets = SECTIONS.map((s) => document.getElementById(s.id)).filter(
@@ -34,59 +36,53 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[80]">
-      <div className="border-b border-line bg-void/70 backdrop-blur-md">
-        <div className="shell flex h-14 items-center justify-between gap-2 sm:gap-6">
-          <a
-            href="#index"
-            data-cursor="TOP"
-            aria-label="Zpět nahoru"
-            className="flex h-14 shrink-0 items-center font-display text-[11px] font-bold uppercase tracking-[0.18em] text-bone transition-colors hover:text-electric"
-          >
-            M<span className="text-electric">/</span>M
-          </a>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-night/80 backdrop-blur-xl">
+      <div className="shell flex h-20 items-center justify-between gap-4">
+        <a
+          href="#uvod"
+          aria-label="Matyáš Mlnařík — zpět nahoru"
+          className="flex shrink-0 items-center gap-2.5"
+        >
+          <Logo className="text-xl sm:text-[22px]" />
+          <CzechFlag className="hidden h-3 w-[18px] rounded-[2px] ring-1 ring-line sm:block" />
+        </a>
 
-          <nav aria-label="Sekce" className="flex min-w-0 items-center gap-0.5 sm:gap-3 md:gap-7">
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                data-cursor={s.num}
-                aria-label={s.label}
-                aria-current={active === s.id ? "true" : undefined}
-                className={`group flex h-14 items-center gap-2 px-1.5 font-mono text-[10px] uppercase tracking-wide2 transition-colors sm:px-0 ${
-                  active === s.id ? "text-electric" : "text-ash hover:text-bone"
-                }`}
-              >
-                <span
-                  className={`hidden h-1 w-1 transition-colors md:block ${
-                    active === s.id ? "bg-electric" : "bg-line group-hover:bg-bone"
-                  }`}
+        {/* Scrolls horizontally on narrow phones instead of wrapping the bar. */}
+        <nav
+          aria-label="Sekce"
+          className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto text-nowrap"
+        >
+          {SECTIONS.map((s, i) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={active === s.id ? "true" : undefined}
+              className={`relative shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wide2 transition-colors duration-300 sm:px-4 ${
+                /* "Úvod" only on phones — elsewhere the wordmark links to the top. */
+                i === 0 ? "sm:hidden" : ""
+              } ${active === s.id ? "text-night" : "text-smoke hover:text-chalk"}`}
+            >
+              {active === s.id ? (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-neon"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
-                <span className="md:hidden">{s.num}</span>
-                <span className="hidden md:inline">{s.label}</span>
-              </a>
-            ))}
-          </nav>
+              ) : null}
+              {s.label}
+            </a>
+          ))}
+        </nav>
 
-          <a
-            href={`mailto:${PROFILE.email}`}
-            data-cursor="MAIL"
-            aria-label="Kontakt — e-mail"
-            className="flex h-14 w-10 shrink-0 items-center justify-end font-mono text-[10px] uppercase tracking-wide2 text-bone transition-colors hover:text-electric sm:w-auto"
-          >
-            <span aria-hidden className="text-sm sm:hidden">
-              ✉
-            </span>
-            <span className="link-underline hidden sm:inline">Contact</span>
-          </a>
-        </div>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="hidden shrink-0 rounded-full border border-line px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wide2 text-chalk transition-all duration-300 ease-soft hover:border-neon hover:bg-neon hover:text-night md:inline-block"
+        >
+          Kontakt
+        </a>
       </div>
 
-      <motion.div
-        style={{ scaleX: progress }}
-        className="h-px origin-left bg-electric"
-      />
+      <motion.div style={{ scaleX: progress }} className="h-0.5 origin-left bg-neon" />
     </header>
   );
 }

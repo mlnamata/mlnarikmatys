@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* --font-display / --font-mono are injected by next/font on <html>. */
+  /* --font-display / --font-sans are injected by next/font on <html>. */
 
   * {
     -webkit-font-smoothing: antialiased;
@@ -11,22 +11,21 @@
   }
 
   html {
-    background: #000;
+    background: #08090c;
     color-scheme: dark;
     overflow-x: hidden;
-    /* iOS Safari otherwise upscales text when the phone rotates. */
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-void text-bone font-mono antialiased;
+    @apply bg-night font-sans text-chalk antialiased;
     overflow-x: hidden;
   }
 
-  /* Anchor jumps must clear the 56px fixed header (native fallback for Lenis). */
+  /* Anchor jumps must clear the fixed header (native fallback for Lenis). */
   section[id],
   footer[id] {
-    scroll-margin-top: 3.5rem;
+    scroll-margin-top: 5rem;
   }
 
   img,
@@ -37,38 +36,30 @@
     max-width: 100%;
   }
 
-  /* The custom cursor hides the pointer, so keyboard focus needs its own ring. */
   :focus-visible {
-    outline: 2px solid #00e5ff;
+    outline: 2px solid #00a3ff;
     outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background: #00e5ff;
-    color: #000;
+    background: #00a3ff;
+    color: #08090c;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #000;
+    background: #08090c;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f1f1f;
+    background: #23262f;
+    border: 3px solid #08090c;
+    border-radius: 5px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #00e5ff;
-  }
-
-  /* Custom cursor takes over on precise pointers only. */
-  @media (hover: hover) and (pointer: fine) {
-    body,
-    a,
-    button,
-    [data-magnetic] {
-      cursor: none;
-    }
+    background: #00a3ff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -88,46 +79,56 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-14;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
   }
 
+  /* Poster type: heavy, uppercase, set tight. */
+  /* Anton stacks its diacritics high — 1.0 leading keeps Á/Š/Ř clear of the
+     line above without loosening the poster look. */
   .display {
-    @apply font-display font-bold uppercase leading-[0.9] tracking-brutal;
+    @apply font-display uppercase leading-[1] tracking-tight2;
   }
 
   .eyebrow {
-    @apply font-mono text-[10px] uppercase tracking-wide2 text-ash sm:text-[11px];
+    @apply text-[11px] font-semibold uppercase tracking-wide2 text-smoke;
   }
 
-  .hairline {
-    @apply h-px w-full bg-line;
+  .lead {
+    @apply max-w-measure text-[17px] leading-[1.7] text-smoke sm:text-lg;
   }
 
-  .edge {
-    border: 1px solid #1f1f1f;
+  /* Outlined numerals — the poster counterpoint to the solid headlines. */
+  .stroke-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #00a3ff;
   }
 
-  .grid-bg {
-    background-image: linear-gradient(
-        to right,
-        rgba(255, 255, 255, 0.035) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 72px 72px;
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide2 text-smoke;
   }
 
-  .noise::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-neon px-7 py-4 text-[13px] font-bold uppercase tracking-wide2 text-night shadow-neon-sm transition-all duration-300 ease-soft hover:bg-neon-bright hover:shadow-neon active:scale-[0.98];
   }
 
-  .glow-electric {
-    text-shadow: 0 0 42px rgba(0, 229, 255, 0.45);
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-transparent px-7 py-4 text-[13px] font-bold uppercase tracking-wide2 text-chalk transition-all duration-300 ease-soft hover:border-neon hover:text-neon active:scale-[0.98];
+  }
+
+  /* Cards flip to a neon sticker on hover — the site's one signature move. */
+  .card {
+    @apply rounded-2xl border border-line bg-carbon transition-all duration-500 ease-soft;
+  }
+
+  .card-flip {
+    @apply hover:-translate-y-1 hover:border-neon hover:bg-neon hover:text-night hover:shadow-neon-sm;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .link-underline {
@@ -135,9 +136,9 @@
   }
   .link-underline::after {
     content: "";
-    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-electric transition-all duration-500 ease-brutal;
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-neon transition-transform duration-500 ease-soft;
   }
   .link-underline:hover::after {
-    @apply w-full;
+    @apply origin-left scale-x-100;
   }
 }

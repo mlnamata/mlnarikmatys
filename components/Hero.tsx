@@ -1,167 +1,72 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import type { MotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import { PROFILE } from "@/lib/content";
-import GuideLines from "@/components/ui/GuideLines";
-import Marquee from "@/components/ui/Marquee";
 
-const TICKER = [
-  "Next.js",
-  "Supabase / RLS",
-  "CNC",
-  "Laser",
-  "Raspberry Pi",
-  "Framer Motion",
-  "Techta",
-  "FPV",
-  "Node.js",
-  "Vercel",
-];
+const ease = [0.22, 1, 0.36, 1] as const;
 
-function KineticLine({
-  text,
-  delay,
-  drift,
-  className = "",
-}: {
-  text: string;
-  delay: number;
-  drift: MotionValue<number>;
-  className?: string;
-}) {
-  const chars = Array.from(text);
-
-  return (
-    <motion.span style={{ x: drift }} className={`block ${className}`}>
-      {chars.map((ch, i) => (
-        <motion.span
-          key={`${ch}-${i}`}
-          className="inline-block will-change-transform"
-          initial={{ y: "108%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          transition={{
-            duration: 1.1,
-            delay: delay + i * 0.035,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-        >
-          {ch === " " ? " " : ch}
-        </motion.span>
-      ))}
-    </motion.span>
-  );
+/** One shared entrance: everything lifts in on the same curve, staggered. */
+function fadeUp(delay: number) {
+  return {
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease },
+  };
 }
 
+/* Anton is condensed, so the name is sized from its rendered width rather than
+   guessed vw units: it fills the shell (viewport minus its padding) and is
+   capped by viewport height so the poster never eats the whole screen.
+   Rendered width per 1em: "Matyáš" 2.98, "Mlnařík" 3.29, one line 6.43.
+   The divisors below carry ~2% slack so the line never wraps. */
+/* 194px = the 1400px shell's inner width divided by the same ratio, so the
+   name stops growing once the shell hits its max width. */
+const FULL_LINE =
+  "lg:text-[min((100vw-96px)/6.72,194px,27svh)] lg:inline-block";
+const LINE_1 =
+  `text-[min((100vw-40px)/3.04,24svh)] sm:text-[min((100vw-64px)/3.04,24svh)] ${FULL_LINE}`;
+const LINE_2 =
+  `text-[min((100vw-40px)/3.36,24svh)] sm:text-[min((100vw-64px)/3.36,24svh)] lg:ml-[0.1em] ${FULL_LINE}`;
+
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  // Deformation on scroll — the name compresses, skews and drifts apart.
-  const y = useTransform(scrollYProgress, [0, 1], [0, 190]);
-  const skewY = useTransform(scrollYProgress, [0, 1], [0, -5]);
-  const scaleY = useTransform(scrollYProgress, [0, 1], [1, 0.78]);
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const driftLeft = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const driftRight = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const metaY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-
   return (
     <section
-      id="index"
-      ref={ref}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-14"
+      id="uvod"
+      className="relative flex min-h-[92svh] flex-col justify-center overflow-hidden pb-16 pt-32 sm:pt-36"
     >
-      <GuideLines />
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-40" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_55%_at_12%_-5%,rgba(0,163,255,0.22),transparent_65%),radial-gradient(45%_45%_at_90%_10%,rgba(0,87,255,0.16),transparent_70%)]"
+      />
 
-      <div className="shell relative z-10 flex flex-1 flex-col justify-center py-16">
-        <motion.div
-          style={{ y: metaY }}
-          className="mb-10 flex flex-wrap items-center gap-x-8 gap-y-3"
-        >
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="eyebrow"
-          >
-            [00] — Index
+      <div className="shell relative">
+        {/* Two stacked lines on phones, one full-bleed line from lg up. */}
+        <h1 className="display leading-[1.14] lg:whitespace-nowrap">
+          <motion.span {...fadeUp(0.12)} className={`block text-chalk ${LINE_1}`}>
+            {PROFILE.displayName[0]}
+          </motion.span>{" "}
+          <motion.span {...fadeUp(0.2)} className={`block text-neon ${LINE_2}`}>
+            {PROFILE.displayName[1]}
           </motion.span>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide2 text-electric"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse bg-electric" />
-            Available — {PROFILE.location}
-          </motion.span>
-        </motion.div>
+        </h1>
 
-        <motion.h1
-          style={{ y, skewY, scaleY, opacity }}
-          className="display select-none text-[13vw] leading-[1.02] text-bone will-change-transform sm:text-[min(13.5vw,11rem)]"
-        >
-          <span className="sr-only">{PROFILE.name}</span>
-          {/* pt/-mt pair: the padding widens the clip box so Czech diacritics
-              (Á, Š, Ř, Í) survive the 0.8 line-height, the negative margin
-              keeps the layout as tight as before. */}
-          <span aria-hidden className="-mt-[0.24em] block overflow-hidden pt-[0.24em]">
-            <KineticLine text={PROFILE.displayName[0]} delay={0.15} drift={driftLeft} />
-          </span>
-          <span aria-hidden className="-mt-[0.24em] block overflow-hidden pt-[0.24em]">
-            <KineticLine
-              text={PROFILE.displayName[1]}
-              delay={0.3}
-              drift={driftRight}
-              className="text-transparent [-webkit-text-stroke:1px_#00E5FF]"
-            />
-          </span>
-        </motion.h1>
-
-        <motion.div
-          style={{ y: metaY, opacity }}
-          className="mt-12 flex flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-end md:justify-between"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="display max-w-xl text-[min(5.4vw,1.6rem)] leading-[1.05] text-bone sm:text-[min(2.2vw,2rem)] lg:text-[min(1.55vw,1.9rem)]"
-          >
-            Lead Developer <span className="text-electric">&</span> Hardware Engineer
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.9 }}
-            className="max-w-sm space-y-3"
-          >
-            <p className="text-sm leading-relaxed text-ash">
-              Stavím produkty na webu i stroje z oceli. Stejný přístup na obou
-              stranách — přesnost, tolerance, hotový výsledek.
+        <div className="mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <motion.div {...fadeUp(0.3)}>
+            <p className="display text-[clamp(1.15rem,2.4vw,1.75rem)] text-chalk">
+              {PROFILE.role}
             </p>
-            <a
-              href="#hope-to-see"
-              data-magnetic
-              data-cursor="SCROLL"
-              className="inline-flex items-center gap-3 border border-line px-5 py-3 font-mono text-[10px] uppercase tracking-wide2 text-bone transition-colors duration-500 ease-brutal hover:border-electric hover:bg-electric hover:text-void"
-            >
-              Flagship Project
-              <span aria-hidden>↓</span>
+          </motion.div>
+
+          <motion.div {...fadeUp(0.4)} className="flex flex-wrap items-center gap-3">
+            <a href="#hope-to-see" className="btn-neon">
+              Hlavní projekt
+              <span aria-hidden>→</span>
+            </a>
+            <a href={`mailto:${PROFILE.email}`} className="btn-outline">
+              Napsat e-mail
             </a>
           </motion.div>
-        </motion.div>
-      </div>
-
-      <div className="relative z-10">
-        <Marquee items={TICKER} />
+        </div>
       </div>
     </section>
   );

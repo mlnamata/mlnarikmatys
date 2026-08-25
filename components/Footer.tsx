@@ -1,62 +1,59 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { PROFILE } from "@/lib/content";
+import Link from "next/link";
+import { PROFILE, PROFILE_PATH } from "@/lib/content";
 import Reveal from "@/components/ui/Reveal";
+import CzechFlag from "@/components/ui/CzechFlag";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-void pt-24">
-      <div className="shell">
+    <footer id="kontakt" className="relative overflow-hidden py-20 sm:py-28">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[460px] bg-[radial-gradient(60%_100%_at_50%_100%,rgba(0,163,255,0.20),transparent_70%)]"
+      />
+
+      <div className="shell relative">
         <Reveal>
-          <p className="eyebrow">[05] — Contact</p>
+          <p className="eyebrow">Kontakt</p>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            data-magnetic
-            data-cursor="WRITE"
-            className="group mt-8 block"
-          >
-            <span className="display block text-[9vw] leading-[1.02] text-bone transition-colors duration-500 ease-brutal group-hover:text-electric sm:text-[min(5vw,6rem)]">
-              Pojďme něco
-              <br />
-              <span className="text-transparent [-webkit-text-stroke:1px_#00E5FF] transition-all duration-500 group-hover:text-electric">
-                postavit
-              </span>
-            </span>
-            <span className="mt-8 inline-block font-mono text-xs text-ash transition-colors duration-500 group-hover:text-electric">
+        <Reveal delay={0.06}>
+          <h2 className="display mt-5 text-balance text-[clamp(2.8rem,10vw,8rem)] text-chalk">
+            Pojďme něco <span className="text-neon">postavit</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.12}>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${PROFILE.email}`} className="btn-neon normal-case tracking-normal">
               {PROFILE.email}
+            </a>
+            <span className="pill">
+              <CzechFlag className="h-2.5 w-[15px] rounded-[2px]" />
+              {PROFILE.location}
             </span>
-          </a>
+          </div>
         </Reveal>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-wide2 text-ash">
+        <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-[11px] font-semibold uppercase tracking-wide2 text-smoke sm:flex-row sm:items-center sm:justify-between">
+          <p>
             © {new Date().getFullYear()} {PROFILE.name} — {PROFILE.role}
           </p>
-          <a
-            href="#index"
-            data-cursor="TOP"
-            className="link-underline inline-flex h-11 items-center font-mono text-[10px] uppercase tracking-wide2 text-electric"
-          >
-            Back to top ↑
-          </a>
+          <span className="flex flex-wrap items-center gap-6">
+            <Link
+              href={PROFILE_PATH}
+              className="link-underline transition-colors duration-300 hover:text-chalk"
+            >
+              Profil
+            </Link>
+            <a
+              href="#uvod"
+              className="link-underline transition-colors duration-300 hover:text-chalk"
+            >
+              Zpět nahoru
+            </a>
+          </span>
         </div>
       </div>
-
-      {/* Oversized signature bleeding off the bottom edge. */}
-      <motion.p
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        aria-hidden
-        className="display -mb-[2.6vw] select-none whitespace-nowrap text-center text-[15vw] leading-none text-iron sm:text-[min(15vw,15rem)]"
-      >
-        MLNAŘÍK
-      </motion.p>
     </footer>
   );
 }

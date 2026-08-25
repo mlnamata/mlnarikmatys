@@ -5,7 +5,8 @@ type Props = {
   eyebrow: string;
   title: string;
   lead?: string;
-  accent?: boolean;
+  /** Set on the light section so the type flips to black. */
+  invert?: boolean;
 };
 
 export default function SectionHeader({
@@ -13,30 +14,44 @@ export default function SectionHeader({
   eyebrow,
   title,
   lead,
-  accent = false,
+  invert = false,
 }: Props) {
   return (
-    <header className="border-b border-line pb-8">
-      <Reveal>
-        <div className="flex items-baseline gap-5">
-          <span className="font-mono text-[11px] text-electric">[{num}]</span>
-          <span className="eyebrow">{eyebrow}</span>
-        </div>
-      </Reveal>
+    <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+      <div>
+        <Reveal>
+          <div className="flex items-center gap-4">
+            <span className="display stroke-text text-[clamp(2.5rem,6vw,4.5rem)]">
+              {num}
+            </span>
+            <span
+              className={`text-[11px] font-semibold uppercase tracking-wide2 ${
+                invert ? "text-night/50" : "text-smoke"
+              }`}
+            >
+              {eyebrow}
+            </span>
+          </div>
+        </Reveal>
 
-      <Reveal delay={0.08}>
-        <h2
-          className={`display mt-6 text-[13vw] leading-[0.85] sm:text-[9vw] lg:text-[min(6.4vw,8rem)] ${
-            accent ? "text-electric glow-electric" : "text-bone"
-          }`}
-        >
-          {title}
-        </h2>
-      </Reveal>
+        <Reveal delay={0.06}>
+          <h2
+            className={`display mt-4 text-balance text-[clamp(2.6rem,8vw,6rem)] ${
+              invert ? "text-night" : "text-chalk"
+            }`}
+          >
+            {title}
+          </h2>
+        </Reveal>
+      </div>
 
       {lead ? (
-        <Reveal delay={0.16}>
-          <p className="mt-7 max-w-2xl text-sm leading-relaxed text-ash sm:text-base">
+        <Reveal delay={0.12}>
+          <p
+            className={`max-w-measure text-pretty text-[17px] leading-[1.7] sm:text-lg ${
+              invert ? "text-night/70" : "text-smoke"
+            }`}
+          >
             {lead}
           </p>
         </Reveal>

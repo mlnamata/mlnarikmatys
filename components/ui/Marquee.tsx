@@ -1,25 +1,39 @@
 type Props = {
-  items: string[];
-  className?: string;
+  items: readonly string[];
+  reverse?: boolean;
+  /** Neon band (default) or a quiet outlined band on the page background. */
+  tone?: "neon" | "ghost";
 };
 
 /** Infinite ticker. The list is duplicated so the -50% translate loops seamlessly. */
-export default function Marquee({ items, className = "" }: Props) {
+export default function Marquee({ items, reverse = false, tone = "neon" }: Props) {
   const row = [...items, ...items];
 
   return (
     <div
-      className={`relative flex overflow-hidden border-y border-line bg-concrete py-3 ${className}`}
       aria-hidden
+      className={`relative flex overflow-hidden py-4 ${
+        tone === "neon"
+          ? "bg-neon text-night"
+          : "border-y border-line bg-carbon text-smoke"
+      }`}
     >
-      <div className="flex min-w-max animate-marquee">
+      <div
+        className={`flex min-w-max ${
+          reverse ? "animate-marquee-reverse" : "animate-marquee"
+        }`}
+      >
         {row.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="flex items-center gap-6 px-6 font-mono text-[11px] uppercase tracking-wide2 text-ash"
+            className="display flex items-center gap-8 px-8 text-[clamp(1.1rem,2.2vw,1.8rem)]"
           >
-            <span className="h-1 w-1 bg-electric" />
             {item}
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                tone === "neon" ? "bg-night/60" : "bg-neon"
+              }`}
+            />
           </span>
         ))}
       </div>

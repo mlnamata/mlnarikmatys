@@ -8,24 +8,17 @@ type Props = {
   delay?: number;
   y?: number;
   className?: string;
-  once?: boolean;
 };
 
-/** Scroll-triggered reveal used across every section for a consistent rhythm. */
-export default function Reveal({
-  children,
-  delay = 0,
-  y = 36,
-  className,
-  once = true,
-}: Props) {
+/** Quiet scroll reveal — a short lift and fade, nothing more. */
+export default function Reveal({ children, delay = 0, y = 18, className }: Props) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once, margin: "-12% 0px -12% 0px" }}
-      transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

@@ -1,134 +1,87 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { MANIFESTO, PASSIONS } from "@/lib/content";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Reveal from "@/components/ui/Reveal";
 
 export default function Mindset() {
   return (
-    <section
-      id="mindset"
-      className="relative border-t border-line bg-void py-24 sm:py-32"
-    >
+    <section id="pristup" className="relative py-20 sm:py-28">
       <div className="shell">
-        <SectionHeader
-          num="04"
-          eyebrow="Mindset · Passions · Team"
-          title="Operating System"
-        />
+        <SectionHeader num="05" eyebrow="Přístup a spolupráce" title="Jak pracuji" />
 
-        {/* Manifesto */}
-        <div className="mt-14 border-b border-line pb-14">
-          {MANIFESTO.map((line, i) => (
-            <Reveal key={line.text} delay={i * 0.12}>
-              <p
-                className={`display text-[6.6vw] leading-[1.12] sm:text-[3.2vw] lg:text-[min(2.2vw,2.8rem)] ${
-                  line.accent ? "text-electric" : "text-bone"
-                }`}
-              >
-                {line.text}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Passions — terminal grid */}
-        <div className="mt-14">
-          <Reveal>
-            <h3 className="eyebrow mb-6">Passions — runtime processes</h3>
-          </Reveal>
-
-          <div className="grid gap-px bg-line md:grid-cols-2">
-            {PASSIONS.map((p, i) => (
-              <motion.article
-                key={p.title}
-                data-magnetic
-                data-cursor="RUN"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-8%" }}
-                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group bg-concrete transition-colors duration-500 hover:bg-steel"
-              >
-                <div className="flex items-center gap-3 border-b border-line px-5 py-3">
-                  <span className="h-2 w-2 bg-electric" />
-                  <span className="font-mono text-[10px] uppercase tracking-wide2 text-ash">
-                    {p.title.toLowerCase().replace(/[^a-z]+/g, "-")}
-                  </span>
-                </div>
-
-                <div className="p-6 sm:p-8">
-                  <p className="font-mono text-[12px] text-electric">
-                    <span className="text-ash">$ </span>
-                    {p.cmd}
-                    <span className="ml-1 inline-block h-3 w-1.5 animate-blink bg-electric align-middle" />
-                  </p>
-
-                  <h4 className="display mt-7 text-[6.6vw] leading-[1.02] text-bone sm:text-[min(2.4vw,2.2rem)] lg:text-[min(1.5vw,1.9rem)]">
-                    {p.title}
-                  </h4>
-
-                  <p className="mt-3 font-mono text-[10px] uppercase tracking-wide2 text-electric">
-                    {p.meta}
-                  </p>
-
-                  <p className="mt-5 text-sm leading-relaxed text-ash">{p.body}</p>
-
-                  <dl className="mt-7 grid grid-cols-3 gap-px border-t border-line pt-6">
-                    {p.metrics.map((m) => (
-                      <div key={m.k}>
-                        <dt className="font-mono text-[9px] uppercase tracking-wide2 text-ash">
-                          {m.k}
-                        </dt>
-                        <dd className="mt-1.5 font-mono text-[11px] text-bone transition-colors duration-300 group-hover:text-electric">
-                          {m.v}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
+        {/* Manifesto — one statement, set as big as a headline. */}
+        <Reveal className="mt-14">
+          <blockquote className="display max-w-5xl text-balance text-[clamp(1.8rem,4.6vw,3.4rem)] leading-[1.05]">
+            <span className="text-chalk">{MANIFESTO.lead}</span>{" "}
+            <span className="text-neon">{MANIFESTO.accent}</span>
+          </blockquote>
+        </Reveal>
 
         {/* Team */}
-        <Reveal className="mt-14">
-          <div className="grid gap-8 border border-electric/40 bg-electric/[0.04] p-8 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)] sm:p-12">
-            <div>
-              <p className="eyebrow">Team</p>
-              <p className="display mt-4 text-[8vw] leading-[0.9] text-electric sm:text-[min(3vw,2.8rem)] lg:text-[min(2vw,2.6rem)]">
-                Two-man
-                <br />
-                delivery
-              </p>
-            </div>
-            <div className="space-y-5">
-              <p className="text-base leading-relaxed text-bone sm:text-lg">
-                Webové projekty dotahuji ve dvou — v úzké spolupráci s bratrem.
-                Rozdělené role, sdílený standard: projekt se nepovažuje za hotový
-                na devadesáti procentech.
-              </p>
-              <p className="text-sm leading-relaxed text-ash">
-                Ta poslední desetina — edge case, výkon, přístupnost, deploy
-                pipeline — je přesně ta část, která odděluje demo od produktu.
-              </p>
-              <div className="inline-flex flex-wrap gap-px bg-line">
-                {["100% completion", "code review", "shared standard", "no loose ends"].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="bg-void px-4 py-2 font-mono text-[10px] uppercase tracking-wide2 text-electric"
-                    >
-                      {tag}
-                    </span>
-                  )
-                )}
+        <Reveal delay={0.06} className="mt-12">
+          <div className="relative overflow-hidden rounded-2xl border border-neon/40 bg-carbon p-7 sm:p-12">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_0%_0%,rgba(0,163,255,0.16),transparent_60%)]"
+            />
+            <div className="relative grid gap-10 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,1fr)] lg:gap-16">
+              <div>
+                <p className="eyebrow">Tým</p>
+                <p className="display mt-4 text-[clamp(2rem,4vw,3rem)] text-chalk">
+                  Dodáváme{" "}
+                  <span className="whitespace-nowrap text-neon">ve dvou</span>
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                <p className="text-pretty text-lg leading-[1.7] text-chalk">
+                  Webové projekty dotahuji v úzké spolupráci s bratrem. Rozdělené
+                  role, sdílený standard: projekt se nepovažuje za hotový na
+                  devadesáti procentech.
+                </p>
+                <p className="lead">
+                  Ta poslední desetina — edge case, výkon, přístupnost, deploy
+                  pipeline — je přesně ta část, která odděluje demo od produktu.
+                </p>
+                <ul className="flex flex-wrap gap-2 pt-2">
+                  {["100% dotažené", "code review", "sdílený standard", "žádné resty"].map(
+                    (tag) => (
+                      <li key={tag} className="pill">
+                        {tag}
+                      </li>
+                    )
+                  )}
+                </ul>
               </div>
             </div>
           </div>
         </Reveal>
+
+        {/* Passions */}
+        <div className="mt-12">
+          <Reveal>
+            <h3 className="eyebrow">Mimo práci</h3>
+          </Reveal>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            {PASSIONS.map((p, i) => (
+              <Reveal
+                key={p.title}
+                delay={i * 0.06}
+                className="card card-flip group p-7"
+              >
+                <h4 className="display text-2xl text-chalk transition-colors duration-500 group-hover:text-night">
+                  {p.title}
+                </h4>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide2 text-neon transition-colors duration-500 group-hover:text-night/70">
+                  {p.meta}
+                </p>
+                <p className="mt-4 text-[15px] leading-[1.7] text-smoke transition-colors duration-500 group-hover:text-night/80">
+                  {p.body}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

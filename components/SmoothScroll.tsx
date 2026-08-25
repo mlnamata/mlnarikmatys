@@ -13,7 +13,7 @@ export default function SmoothScroll() {
     if (reduced) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.6,
@@ -36,8 +36,8 @@ export default function SmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      // -56px = the fixed header height, so section titles are not hidden under it.
-      lenis.scrollTo(el as HTMLElement, { offset: -56, duration: 1.4 });
+      // -80px = the fixed header height, so section titles are not hidden under it.
+      lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.1 });
     };
 
     document.addEventListener("click", onAnchor);

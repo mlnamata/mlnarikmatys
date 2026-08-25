@@ -1,108 +1,132 @@
 export const PROFILE = {
   name: "Matyáš Mlnařík",
-  displayName: ["MATYÁŠ", "MLNAŘÍK"],
+  displayName: ["Matyáš", "Mlnařík"],
   role: "Lead Developer & Hardware Engineer",
-  location: "Czech Republic",
-  email: "mlnarikmatyas206@gmail.com",
+  location: "Česká republika",
+  email: "matyas@mlnari.eu",
 } as const;
 
 export const SECTIONS = [
-  { id: "index", label: "Index", num: "00" },
-  { id: "hope-to-see", label: "Hope To See", num: "01" },
-  { id: "stack", label: "Stack", num: "02" },
-  { id: "hardware", label: "Hardware", num: "03" },
-  { id: "mindset", label: "Mindset", num: "04" },
+  { id: "uvod", label: "Úvod", num: "00" },
+  { id: "kdo-jsem", label: "O mně", num: "01" },
+  { id: "hope-to-see", label: "Projekt", num: "02" },
+  { id: "stack", label: "Stack", num: "03" },
+  { id: "hardware", label: "Hardware", num: "04" },
+  { id: "pristup", label: "Přístup", num: "05" },
+] as const;
+
+/** Three lines under the hero — what the work actually covers. */
+export const CAPABILITIES = [
+  {
+    title: "Web",
+    body: "Produkční aplikace v Next.js a Supabase — od datového modelu po deploy.",
+  },
+  {
+    title: "Firmware",
+    body: "Embedded C a návrh elektroniky. Hardware, který musí fungovat napoprvé.",
+  },
+  {
+    title: "Stroje",
+    body: "Stavba CNC a laserových strojů, výroba z oceli a dřeva v reálném měřítku.",
+  },
+] as const;
+
+/** Ticker bands — short, punchy, uppercase by design. */
+export const TICKER = [
+  "Next.js",
+  "Embedded C",
+  "Supabase",
+  "CNC",
+  "Firmware",
+  "React 19",
+  "Laser",
+  "Raspberry Pi",
+  "Techta",
+  "FPV",
+] as const;
+
+export const TICKER_ALT = [
+  "Hardware",
+  "Software",
+  "Ocel",
+  "Kód",
+  "Tolerance",
+  "Přesnost",
+  "Hotový výsledek",
 ] as const;
 
 export const AWARDS = [
   {
     name: "Česká hlavička",
-    kind: "National Award",
+    kind: "Národní ocenění",
     note: "Ocenění za technický a vědecký talent.",
-    year: "—",
   },
   {
     name: "Social Impact Awards",
-    kind: "Winners",
-    note: "SIA — vítězové v kategorii společenského dopadu.",
-    year: "—",
+    kind: "Vítězové",
+    note: "Kategorie společenského dopadu.",
   },
   {
     name: "Samsung Solve for Tomorrow",
-    kind: "Finalists",
+    kind: "Finalisté",
     note: "Finále národního inovačního programu.",
-    year: "—",
   },
   {
     name: "Moonshot Awards",
-    kind: "Awarded",
+    kind: "Oceněno",
     note: "Ocenění za ambiciózní technologický projekt.",
-    year: "—",
   },
   {
     name: "SOČ",
-    kind: "Středoškolská odborná činnost",
+    kind: "Obhajoba práce",
     note: "Odborná obhajoba výzkumné a vývojové práce.",
-    year: "—",
   },
 ] as const;
 
-/** A rendered editor line: either a comment, or a key/value entry. */
-export type StackLine =
-  | { c: string; k?: undefined; v?: undefined }
-  | { c?: undefined; k: string; v: string };
-
-export type StackTab = {
+export type StackGroup = {
   id: string;
-  file: string;
-  lang: string;
   title: string;
-  lines: StackLine[];
+  note: string;
+  items: { k: string; v: string }[];
 };
 
-export const STACK_TABS: StackTab[] = [
+export const STACK_GROUPS: StackGroup[] = [
   {
     id: "core",
-    file: "core.stack.ts",
-    lang: "typescript",
-    title: "Core Stack",
-    lines: [
-      { c: "// production surface — shipped, not prototyped" },
-      { k: "framework", v: "Next.js — App Router, RSC, edge routes" },
-      { k: "ui", v: "React 19 — modular, semantic, accessible" },
-      { k: "styling", v: "Tailwind CSS — design tokens, zero dead CSS" },
-      { k: "data", v: "Supabase — Postgres + Auth + Storage" },
-      { k: "security", v: "RLS policies — row-level access on every table" },
-      { k: "runtime", v: "Node.js — API layer, jobs, tooling" },
-      { k: "deploy", v: "Vercel — preview per branch, instant rollback" },
+    title: "Produkční stack",
+    note: "To, co reálně běží v produkci — ne prototypy.",
+    items: [
+      { k: "Framework", v: "Next.js — App Router, RSC, edge routes" },
+      { k: "UI", v: "React 19 — modulární, sémantické, přístupné" },
+      { k: "Styly", v: "Tailwind CSS — design tokeny, žádné mrtvé CSS" },
+      { k: "Data", v: "Supabase — Postgres, Auth, Storage" },
+      { k: "Bezpečnost", v: "RLS politiky na každé tabulce" },
+      { k: "Runtime", v: "Node.js — API vrstva, joby, nástroje" },
+      { k: "Deploy", v: "Vercel — preview per branch, okamžitý rollback" },
     ],
   },
   {
     id: "ai",
-    file: "ai.workflow.ts",
-    lang: "typescript",
-    title: "AI-Driven Workflow",
-    lines: [
-      { c: "// AI as leverage, not autopilot — review stays human" },
-      { k: "editor", v: "Cursor — agentní refaktoring přímo v repu" },
-      { k: "agent", v: "Claude Code — plánování, review, migrace" },
-      { k: "prototype", v: "Lovable — rychlá validace UI konceptů" },
-      { k: "local", v: "Ollama — lokální modely, offline a bez úniku dat" },
-      { k: "loop", v: "spec → generate → review → test → ship" },
+    title: "AI ve workflow",
+    note: "AI jako páka, ne autopilot — review zůstává na člověku.",
+    items: [
+      { k: "Editor", v: "Cursor — agentní refaktoring přímo v repu" },
+      { k: "Agent", v: "Claude Code — plánování, review, migrace" },
+      { k: "Prototyp", v: "Lovable — rychlá validace UI konceptů" },
+      { k: "Lokálně", v: "Ollama — offline modely, bez úniku dat" },
+      { k: "Smyčka", v: "zadání → návrh → review → test → nasazení" },
     ],
   },
   {
     id: "infra",
-    file: "infra.config.yaml",
-    lang: "yaml",
-    title: "Infrastructure",
-    lines: [
-      { c: "# vlastní dev prostředí, dostupné odkudkoliv" },
-      { k: "tunnels", v: "VS Code tunnels — remote dev na jakémkoliv stroji" },
-      { k: "edge_node", v: "Raspberry Pi — 24/7 dev & build server" },
-      { k: "local_env", v: "reprodukovatelné lokální prostředí, dockerized" },
-      { k: "network", v: "IoT segment, statické routy, monitoring" },
-      { k: "backup", v: "verzované snapshoty + off-site kopie" },
+    title: "Infrastruktura",
+    note: "Vlastní dev prostředí, dostupné odkudkoliv.",
+    items: [
+      { k: "Tunely", v: "VS Code tunnels — remote dev na jakémkoliv stroji" },
+      { k: "Uzel", v: "Raspberry Pi — dev a build server v provozu 24/7" },
+      { k: "Prostředí", v: "reprodukovatelné lokální prostředí, dockerized" },
+      { k: "Síť", v: "IoT segment, statické routy, monitoring" },
+      { k: "Zálohy", v: "verzované snapshoty a off-site kopie" },
     ],
   },
 ];
@@ -110,82 +134,155 @@ export const STACK_TABS: StackTab[] = [
 export const HARDWARE = [
   {
     num: "01",
-    title: "Custom Machine Building",
-    tag: "MECHATRONICS",
+    title: "Stavba strojů",
+    tag: "Mechatronika",
     body: "Návrh a stavba strojů od rámu po firmware. Krokové motory, lineární vedení, kalibrace geometrie a řídicí elektronika.",
-    items: ["CNC routery", "Laserové gravírky", "Pásové pily / sawmills", "Stepper drivery", "Lineární vedení"],
+    items: [
+      "CNC routery",
+      "Laserové gravírky",
+      "Pásové pily",
+      "Stepper drivery",
+      "Lineární vedení",
+    ],
   },
   {
     num: "02",
-    title: "Industrial Design & Manufacturing",
-    tag: "FABRICATION",
+    title: "Výroba a design",
+    tag: "Materiál",
     body: "Práce s materiálem v reálném měřítku — těžké ocelové profily, masivní dřevo a tištěné přípravky, které drží toleranci.",
     items: [
       "Těžké ocelové profily",
       "Masivní dřevo",
       "Restaurování — kyselina šťavelová",
-      "3D tištěné jigy a přípravky",
-      "Techta — heavy-duty tool brand",
+      "3D tištěné přípravky",
+      "Techta — heavy-duty nářadí",
     ],
   },
   {
     num: "03",
-    title: "Architecture & Renovation",
-    tag: "DATA / ANALYSIS",
+    title: "Architektura a rekonstrukce",
+    tag: "Data a analýza",
     body: "Architektonická a rozpočtová analýza historických objektů. Surová data, čitelně strukturovaná — od záměru po realizovatelný odhad.",
-    items: ["Pasport objektu", "Rozpočtová analýza", "Fázování rekonstrukce", "Dokumentace stavu"],
+    items: [
+      "Pasport objektu",
+      "Rozpočtová analýza",
+      "Fázování rekonstrukce",
+      "Dokumentace stavu",
+    ],
   },
 ] as const;
 
 export const PASSIONS = [
   {
-    cmd: "cat sports.log",
-    title: "Competitive Sports",
-    meta: "HOCKEY · GOLF · FLOORBALL · TENNIS",
-    body: "Kombinace vysokorychlostní týmové dynamiky, fyzické výdrže a absolutní mechanické přesnosti.",
-    metrics: [
-      { k: "tempo", v: "high" },
-      { k: "precision", v: "absolute" },
-      { k: "mode", v: "team + solo" },
-    ],
+    title: "Sport",
+    meta: "Hokej · Golf · Florbal · Tenis",
+    body: "Kombinace rychlé týmové dynamiky, fyzické výdrže a mechanické přesnosti.",
   },
   {
-    cmd: "run gametheory --solve",
-    title: "Poker & Game Theory",
-    meta: "RISK · PROBABILITY · STRATEGY",
-    body: "Řízení rizika, výpočet pravděpodobností a strategicko-analytické myšlení pod tlakem neúplné informace.",
-    metrics: [
-      { k: "model", v: "EV-driven" },
-      { k: "input", v: "incomplete" },
-      { k: "bias", v: "controlled" },
-    ],
+    title: "Poker a teorie her",
+    meta: "Riziko · Pravděpodobnost · Strategie",
+    body: "Řízení rizika a rozhodování pod tlakem neúplné informace.",
   },
   {
-    cmd: "arm && throttle up",
-    title: "FPV Drones",
-    meta: "CUSTOM BUILDS · MOTION",
-    body: "Vysokorychlostní přesnost, vlastní hardwarové buildy a čtení dynamiky pohybu v reálném čase.",
-    metrics: [
-      { k: "build", v: "custom" },
-      { k: "latency", v: "minimal" },
-      { k: "control", v: "manual" },
-    ],
+    title: "FPV drony",
+    meta: "Vlastní buildy · Pohyb",
+    body: "Vysokorychlostní přesnost, vlastní hardware a čtení dynamiky v reálném čase.",
   },
   {
-    cmd: "systemctl status home.iot",
-    title: "IoT & Home Automation",
-    meta: "RASPBERRY PI · SENSOR NETWORKS",
-    body: "Rozšíření Raspberry Pi expertízy do vlastních smart home systémů a senzorových sítí.",
-    metrics: [
-      { k: "nodes", v: "distributed" },
-      { k: "cloud", v: "optional" },
-      { k: "uptime", v: "24/7" },
-    ],
+    title: "IoT a chytrá domácnost",
+    meta: "Raspberry Pi · Senzorové sítě",
+    body: "Rozšíření Raspberry Pi expertízy do vlastních systémů a senzorových sítí.",
   },
 ] as const;
 
-export const MANIFESTO = [
-  { text: "Software a hardware nejsou dvě disciplíny.", accent: false },
-  { text: "Je to jeden systém — kód, který ovládá pohyb,", accent: false },
-  { text: "a materiál, který drží toleranci.", accent: true },
+export const MANIFESTO = {
+  lead: "Software a hardware nejsou dvě disciplíny. Je to jeden systém —",
+  accent: "kód, který ovládá pohyb, a materiál, který drží toleranci.",
+} as const;
+
+/** Canonical origin — used for metadata, sitemap, robots and JSON-LD. */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlnari.eu";
+
+/**
+ * Photos live only on the profile page — the page assistants and crawlers are
+ * pointed at. The first one doubles as the OG image and the JSON-LD portrait.
+ */
+export const PHOTOS = [
+  {
+    src: "/matyas-mlnarik-portret.jpg",
+    alt: "Matyáš Mlnařík obhajuje technické řešení projektu Hope To See před porotou",
+    caption: "Obhajoba technického řešení projektu Hope To See.",
+    width: 732,
+    height: 1024,
+  },
+  {
+    src: "/matyas-mlnarik-prednaska.jpg",
+    alt: "Matyáš Mlnařík při přednášce na pódiu konference",
+    caption: "Přednáška — technická část projektu před publikem.",
+    width: 200,
+    height: 200,
+  },
+] as const;
+
+/** The canonical portrait — metadata and structured data point here. */
+export const PHOTO = PHOTOS[0];
+
+/** Dedicated profile page — the entity URL for search engines and assistants. */
+export const PROFILE_PATH = "/matyas-mlnarik";
+
+/**
+ * The plain-language profile. Written for three readers at once: a person
+ * skimming the page, a search engine building a snippet, and an assistant
+ * answering "kdo je Matyáš Mlnařík" — so it stays factual and self-contained.
+ */
+export const BIO = {
+  /** One sentence — the answer to "kdo je Matyáš Mlnařík". */
+  short:
+    "Matyáš Mlnařík je český vývojář a hardwarový inženýr. Staví webové aplikace v Next.js a Supabase a zároveň navrhuje elektroniku, píše firmware v jazyce C a staví CNC a laserové stroje.",
+  paragraphs: [
+    "Matyáš Mlnařík je vývojář a hardwarový inženýr z České republiky. Pracuje na obou stranách jednoho systému — na softwaru, který produkt řídí, i na fyzickém stroji, který musí držet toleranci. Weby staví v Next.js, Reactu a Supabase, hardware navrhuje od schématu přes osazení desky až po firmware v jazyce C.",
+    "Nejvýraznějším projektem je Hope To See, kde měl na starosti kompletní hardwarovou část — návrh a stavbu elektroniky, firmware a technickou obhajobu před porotami. Projekt získal několik národních ocenění, mimo jiné Českou hlavičku, vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow a ocenění Moonshot Awards.",
+    "Vedle vývoje staví vlastní CNC routery, laserové gravírky a pásové pily, pracuje s ocelí a masivním dřevem a věnuje se architektonické a rozpočtové analýze historických objektů. AI používá jako nástroj ve workflow — Cursor, Claude Code a lokální modely přes Ollama — s tím, že review vždy zůstává na člověku.",
+  ],
+  /** Machine-readable facts, rendered as a definition list. */
+  facts: [
+    { k: "Jméno", v: "Matyáš Mlnařík" },
+    { k: "Role", v: "Lead Developer & Hardware Engineer" },
+    { k: "Zaměření", v: "Web, firmware, stavba strojů" },
+    { k: "Hlavní projekt", v: "Hope To See — hardware a firmware" },
+    { k: "Technologie", v: "Next.js, React, Supabase, embedded C" },
+    { k: "Lokalita", v: "Česká republika" },
+  ],
+} as const;
+
+/**
+ * Explicit question → answer pairs. Mirrored into FAQPage JSON-LD so the same
+ * text a návštěvník čte je i to, co si odnese vyhledávač nebo asistent.
+ */
+export const FAQ = [
+  {
+    q: "Kdo je Matyáš Mlnařík?",
+    a: "Matyáš Mlnařík je český vývojář a hardwarový inženýr. Staví produkční webové aplikace v Next.js a Supabase a současně navrhuje elektroniku, píše firmware v jazyce C a staví vlastní CNC a laserové stroje.",
+  },
+  {
+    q: "Čím se Matyáš Mlnařík zabývá?",
+    a: "Vývojem webových produktů (Next.js, React 19, Supabase, Vercel), embedded vývojem (návrh elektroniky a firmware v jazyce C) a stavbou strojů — CNC routerů, laserových gravírek a pásových pil. K tomu architektonická a rozpočtová analýza historických objektů.",
+  },
+  {
+    q: "Co je projekt Hope To See?",
+    a: "Hope To See je oceněný technologický projekt, na kterém Matyáš Mlnařík vedl hardwarovou část — návrh a stavbu elektroniky, firmware v jazyce C a technickou obhajobu řešení před odbornými porotami.",
+  },
+  {
+    q: "Jaká ocenění Matyáš Mlnařík získal?",
+    a: "Česká hlavička (národní ocenění za technický a vědecký talent), vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow, ocenění Moonshot Awards a obhajoba práce v SOČ.",
+  },
+  {
+    q: "Jaké technologie Matyáš Mlnařík používá?",
+    a: "Na webu Next.js s App Routerem, React 19, Tailwind CSS, Supabase (Postgres, Auth, Storage, RLS), Node.js a Vercel. Na hardwaru embedded C, krokové motory, lineární vedení a Raspberry Pi. Ve workflow Cursor, Claude Code a lokální modely přes Ollama.",
+  },
+  {
+    q: "Jak Matyáše Mlnaříka kontaktovat?",
+    a: "E-mailem na matyas@mlnari.eu. Je otevřený novým projektům na webu i v hardwaru.",
+  },
 ] as const;
