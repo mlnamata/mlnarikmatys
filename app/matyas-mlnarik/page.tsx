@@ -13,6 +13,7 @@ import {
 } from "@/lib/content";
 import Logo from "@/components/ui/Logo";
 import Press from "@/components/Press";
+import { ProfileJsonLd } from "@/components/JsonLd";
 import CzechFlag from "@/components/ui/CzechFlag";
 
 const TITLE = `Kdo je ${PROFILE.name}?`;
@@ -50,6 +51,7 @@ export const metadata: Metadata = {
 export default function ProfilePage() {
   return (
     <div className="pt-32 pb-24 sm:pt-36">
+      <ProfileJsonLd />
       <article className="shell">
         <nav aria-label="Drobečková navigace" className="eyebrow">
           <Link href="/" className="link-underline hover:text-chalk">

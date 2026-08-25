@@ -15,7 +15,7 @@ export default function HopeToSee() {
     <section id="hope-to-see" className="relative py-20 sm:py-28">
       <div className="shell">
         <SectionHeader
-          num="02"
+          num="01"
           eyebrow="Hlavní projekt"
           title="Hope To See"
           lead="Projekt, kde jsem měl na starosti hardware — návrh a stavbu elektroniky, firmware v jazyce C a komunikaci technické části směrem ven."

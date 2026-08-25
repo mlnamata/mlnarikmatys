@@ -8,11 +8,10 @@ export const PROFILE = {
 
 export const SECTIONS = [
   { id: "uvod", label: "Úvod", num: "00" },
-  { id: "kdo-jsem", label: "O mně", num: "01" },
-  { id: "hope-to-see", label: "Projekt", num: "02" },
-  { id: "stack", label: "Stack", num: "03" },
-  { id: "hardware", label: "Hardware", num: "04" },
-  { id: "pristup", label: "Přístup", num: "05" },
+  { id: "hope-to-see", label: "Projekt", num: "01" },
+  { id: "stack", label: "Stack", num: "02" },
+  { id: "hardware", label: "Hardware", num: "03" },
+  { id: "pristup", label: "Přístup", num: "04" },
 ] as const;
 
 /** Three lines under the hero — what the work actually covers. */

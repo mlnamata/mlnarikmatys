@@ -9,7 +9,7 @@ export default function Hardware() {
     <section id="hardware" className="relative py-20 sm:py-28">
       <div className="shell">
         <SectionHeader
-          num="04"
+          num="03"
           eyebrow="Hardware a výroba"
           title="Stroje"
           lead="Fyzická část práce: stavba strojů, výroba z oceli a dřeva a datová analýza historických objektů."

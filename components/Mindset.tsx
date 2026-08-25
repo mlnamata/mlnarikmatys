@@ -6,7 +6,7 @@ export default function Mindset() {
   return (
     <section id="pristup" className="relative py-20 sm:py-28">
       <div className="shell">
-        <SectionHeader num="05" eyebrow="Přístup a spolupráce" title="Jak pracuji" />
+        <SectionHeader num="04" eyebrow="Přístup a spolupráce" title="Jak pracuji" />
 
         {/* Manifesto — one statement, set as big as a headline. */}
         <Reveal className="mt-14">

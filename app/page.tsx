@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
+import { HomeJsonLd } from "@/components/JsonLd";
 import Capabilities from "@/components/Capabilities";
-import About from "@/components/About";
+import PressSection from "@/components/PressSection";
 import HopeToSee from "@/components/HopeToSee";
 import TechStack from "@/components/TechStack";
 import Hardware from "@/components/Hardware";
@@ -12,10 +13,11 @@ import { TICKER, TICKER_ALT } from "@/lib/content";
 export default function Page() {
   return (
     <>
+      <HomeJsonLd />
       <Hero />
       <Marquee items={TICKER} />
       <Capabilities />
-      <About />
+      <PressSection />
       <HopeToSee />
       <TechStack />
       <Hardware />

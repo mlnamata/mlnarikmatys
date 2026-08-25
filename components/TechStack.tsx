@@ -8,7 +8,7 @@ export default function TechStack() {
     <section id="stack" className="relative bg-chalk py-20 text-night sm:py-28">
       <div className="shell">
         <SectionHeader
-          num="03"
+          num="02"
           eyebrow="Nástroje a workflow"
           title="Stack"
           lead="Prostředí, ve kterém se reálně pracuje: produkční stack, AI ve workflow a vlastní infrastruktura, která běží nonstop."
