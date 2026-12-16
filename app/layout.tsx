@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Caveat, Inter } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
@@ -10,14 +10,6 @@ const display = Anton({
   subsets: ["latin", "latin-ext"],
   weight: ["400"],
   variable: "--font-display",
-  display: "swap",
-});
-
-/* The signature wordmark — latin-ext carries the ř and á. */
-const signature = Caveat({
-  subsets: ["latin", "latin-ext"],
-  weight: ["700"],
-  variable: "--font-signature",
   display: "swap",
 });
 
@@ -104,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="cs"
-      className={`${display.variable} ${sans.variable} ${signature.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <body className="bg-night text-chalk">
         <JsonLd />

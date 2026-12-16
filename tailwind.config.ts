@@ -26,7 +26,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Impact", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        signature: ["var(--font-signature)", "cursive"],
       },
       letterSpacing: {
         tight2: "-0.02em",
