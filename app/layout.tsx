@@ -4,7 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import JsonLd from "@/components/JsonLd";
-import { BIO, PHOTO, PROFILE, SITE_URL } from "@/lib/content";
+import { BIO, PROFILE, SITE_URL } from "@/lib/content";
 
 const display = Anton({
   subsets: ["latin", "latin-ext"],
@@ -67,20 +67,11 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: PROFILE.name,
     locale: "cs_CZ",
-    images: [
-      {
-        url: PHOTO.src,
-        width: PHOTO.width,
-        height: PHOTO.height,
-        alt: PHOTO.alt,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} — ${PROFILE.role}`,
     description: BIO.short,
-    images: [PHOTO.src],
   },
 };
 

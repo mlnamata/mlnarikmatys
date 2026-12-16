@@ -19,7 +19,7 @@ import CzechFlag from "@/components/ui/CzechFlag";
 const TITLE = `Kdo je ${PROFILE.name}?`;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: `${TITLE} — vývojář a hardwarový inženýr` },
   description: BIO.short,
   alternates: { canonical: PROFILE_PATH },
   openGraph: {
@@ -28,18 +28,11 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PROFILE_PATH}`,
     type: "profile",
     locale: "cs_CZ",
-    images: PHOTOS.map((p) => ({
-      url: p.src,
-      width: p.width,
-      height: p.height,
-      alt: p.alt,
-    })),
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: BIO.short,
-    images: [PHOTOS[0].src],
   },
 };
 
