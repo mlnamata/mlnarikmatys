@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: "Matyáš Mlnařík",
   displayName: ["Matyáš", "Mlnařík"],
-  role: "Lead Developer & Hardware Engineer",
+  role: "Lead Developer · Software & Hardware",
   location: "Česká republika",
   email: "matyas@mlnari.eu",
 } as const;
@@ -237,7 +237,7 @@ export const MANIFESTO = {
 
 /** Canonical origin — used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlnari.eu";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlnarik.eu";
 
 /**
  * Photos live only on the profile page — the page assistants and crawlers are
@@ -274,16 +274,16 @@ export const PROFILE_PATH = "/matyas-mlnarik";
 export const BIO = {
   /** One sentence — the answer to "kdo je Matyáš Mlnařík". */
   short:
-    "Matyáš Mlnařík je český vývojář a hardwarový inženýr. Staví webové aplikace v Next.js a Supabase a zároveň navrhuje elektroniku, píše firmware v jazyce C a staví CNC a laserové stroje.",
+    "Matyáš Mlnařík je český vývojář softwaru i hardwaru. Staví webové aplikace v Next.js a Supabase a zároveň navrhuje elektroniku, píše firmware v jazyce C a staví CNC a laserové stroje.",
   paragraphs: [
-    "Matyáš Mlnařík je vývojář a hardwarový inženýr z České republiky. Pracuje na obou stranách jednoho systému — na softwaru, který produkt řídí, i na fyzickém stroji, který musí držet toleranci. Weby staví v Next.js, Reactu a Supabase, hardware navrhuje od schématu přes osazení desky až po firmware v jazyce C.",
+    "Matyáš Mlnařík je vývojář softwaru i hardwaru z České republiky. Pracuje na obou stranách jednoho systému — na softwaru, který produkt řídí, i na fyzickém stroji, který musí držet toleranci. Weby staví v Next.js, Reactu a Supabase, hardware navrhuje od schématu přes osazení desky až po firmware v jazyce C.",
     "Nejvýraznějším projektem je Hope To See, kde měl na starosti kompletní hardwarovou část — návrh a stavbu elektroniky, firmware a technickou obhajobu před porotami. Projekt získal několik národních ocenění — Českou hlavičku, vítězství v Social Impact Awards, finále Samsung Solve for Tomorrow a Moonshot Awards — a v globálním finále Intel AI Global Impact Festivalu vyhrál za střední Evropu. Psaly o něm Forbes, CzechCrunch i Plzeňský deník.",
     "Vedle vývoje staví vlastní CNC routery, laserové gravírky a pásové pily, pracuje s ocelí a masivním dřevem a věnuje se architektonické a rozpočtové analýze historických objektů. AI používá jako nástroj ve workflow — Cursor, Claude Code a lokální modely přes Ollama — s tím, že review vždy zůstává na člověku.",
   ],
   /** Machine-readable facts, rendered as a definition list. */
   facts: [
     { k: "Jméno", v: "Matyáš Mlnařík" },
-    { k: "Role", v: "Lead Developer & Hardware Engineer" },
+    { k: "Role", v: "Lead Developer · Software & Hardware" },
     { k: "Zaměření", v: "Web, firmware, stavba strojů" },
     { k: "Hlavní projekt", v: "Hope To See — hardware a firmware" },
     { k: "Technologie", v: "Next.js, React, Supabase, embedded C" },
@@ -298,7 +298,7 @@ export const BIO = {
 export const FAQ = [
   {
     q: "Kdo je Matyáš Mlnařík?",
-    a: "Matyáš Mlnařík je český vývojář a hardwarový inženýr. Staví produkční webové aplikace v Next.js a Supabase a současně navrhuje elektroniku, píše firmware v jazyce C a staví vlastní CNC a laserové stroje.",
+    a: "Matyáš Mlnařík je český vývojář softwaru i hardwaru. Staví produkční webové aplikace v Next.js a Supabase a současně navrhuje elektroniku, píše firmware v jazyce C a staví vlastní CNC a laserové stroje.",
   },
   {
     q: "Čím se Matyáš Mlnařík zabývá?",

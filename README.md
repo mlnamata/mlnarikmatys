@@ -1,6 +1,6 @@
 # mlnarikmatyas
 
-Osobní portfolio — **Matyáš Mlnařík**, Lead Developer & Hardware Engineer.
+Osobní portfolio — **Matyáš Mlnařík**, Lead Developer · Software & Hardware.
 Sportovně-plakátový one-pager: černá plocha, neonově modrý akcent, těžká
 verzálková typografie, běžící pásky a jedna světlá sekce pro kontrast.
 

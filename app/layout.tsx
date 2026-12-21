@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "Next.js",
     "Supabase",
     "CNC",
-    "hardware engineering",
+    "vývoj hardwaru",
     "Techta",
     "Česká hlavička",
   ],

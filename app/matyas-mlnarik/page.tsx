@@ -19,7 +19,7 @@ import CzechFlag from "@/components/ui/CzechFlag";
 const TITLE = `Kdo je ${PROFILE.name}?`;
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} — vývojář a hardwarový inženýr` },
+  title: { absolute: `${TITLE} — vývojář softwaru i hardwaru` },
   description: BIO.short,
   alternates: { canonical: PROFILE_PATH },
   openGraph: {
