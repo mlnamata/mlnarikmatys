@@ -44,7 +44,7 @@ export async function renderOgImage(eyebrow: string) {
             padding: "64px 72px",
           }}
         >
-          <LogoMark style={{ width: 86, height: 72 }} />
+          <LogoMark style={{ width: 84, height: 84 }} />
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
