@@ -237,7 +237,7 @@ export const MANIFESTO = {
 
 /** Canonical origin — used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlnarik.eu";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mlnarik.eu";
 
 /**
  * Photos live only on the profile page — the page assistants and crawlers are

@@ -76,34 +76,6 @@ export default function ProfilePage() {
           </div>
         </header>
 
-        {/* Photos — the only place on the site where they appear. */}
-        <section aria-labelledby="fotografie" className="mt-14">
-          <h2 id="fotografie" className="sr-only">
-            Fotografie
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
-            {PHOTOS.map((photo, i) => (
-              <figure key={photo.src} className="card overflow-hidden p-0">
-                <div
-                  className={`relative w-full ${i === 0 ? "aspect-[3/4]" : "aspect-square"}`}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    priority={i === 0}
-                    sizes="(min-width: 640px) 45vw, 100vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <figcaption className="border-t border-line p-5 text-[13px] leading-relaxed text-smoke">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
         <section aria-labelledby="zivotopis" className="mt-16">
           <h2 id="zivotopis" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
             Profil
@@ -124,6 +96,34 @@ export default function ProfilePage() {
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* Photos — the only place on the site where they appear. Kept below the
+            profile and toned down: black and white and dimmed until hovered, so
+            the text leads and the photos only back it up. */}
+        <section aria-labelledby="fotografie" className="mt-16">
+          <h2 id="fotografie" className="eyebrow">
+            Fotografie
+          </h2>
+          <div className="mt-5 grid max-w-2xl grid-cols-2 gap-4">
+            {PHOTOS.map((photo, i) => (
+              <figure key={photo.src} className="group overflow-hidden rounded-xl border border-line bg-carbon">
+                <div className="relative aspect-[4/5] w-full">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    priority={i === 0}
+                    sizes="(min-width: 640px) 330px, 50vw"
+                    className="object-cover object-top opacity-50 grayscale transition duration-500 ease-soft group-hover:opacity-100 group-hover:grayscale-0"
+                  />
+                </div>
+                <figcaption className="border-t border-line p-3 text-[12px] leading-relaxed text-smoke">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="oceneni" className="mt-16">

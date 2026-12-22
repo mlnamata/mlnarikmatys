@@ -21,7 +21,7 @@ export async function renderOgImage(eyebrow: string) {
     read("public", PHOTO.src),
   ]);
   const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
-  const host = new URL(SITE_URL).host;
+  const host = new URL(SITE_URL).host.replace(/^www\./, "");
 
   return new ImageResponse(
     (
