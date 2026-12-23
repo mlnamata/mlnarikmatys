@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
-  AWARDS,
   BIO,
   FAQ,
   PHOTOS,
   PROFILE,
   PROFILE_PATH,
   SITE_URL,
-  STACK_GROUPS,
 } from "@/lib/content";
-import Logo from "@/components/ui/Logo";
+import Footer from "@/components/Footer";
 import Press from "@/components/Press";
 import { ProfileJsonLd } from "@/components/JsonLd";
-import CzechFlag from "@/components/ui/CzechFlag";
+import AwardList from "@/components/ui/AwardList";
+import StackTable from "@/components/ui/StackTable";
 
+const H2 = "display text-balance text-[clamp(2.8rem,7vw,6rem)]";
 const TITLE = `Kdo je ${PROFILE.name}?`;
 
 export const metadata: Metadata = {
@@ -43,169 +42,116 @@ export const metadata: Metadata = {
  */
 export default function ProfilePage() {
   return (
-    <div className="pt-32 pb-24 sm:pt-36">
+    <>
       <ProfileJsonLd />
-      <article className="shell">
-        <nav aria-label="Drobečková navigace" className="eyebrow">
-          <Link href="/" className="link-underline hover:text-chalk">
-            Úvod
-          </Link>
-          <span className="px-2 text-line" aria-hidden>
-            /
-          </span>
-          <span className="text-chalk">Profil</span>
-        </nav>
-
-        <header className="mt-8 border-b border-line pb-12">
-          <h1 className="display text-balance text-[clamp(2.4rem,7vw,5.5rem)] text-chalk">
-            Kdo je <span className="text-neon">{PROFILE.name}</span>?
+      <article className="pt-32 sm:pt-44">
+        <header className="shell pb-20">
+          <h1 className="display text-balance text-[clamp(3rem,9.5vw,8.5rem)] leading-[1.24]">
+            Kdo je {PROFILE.name}?
           </h1>
-          <p className="lead mt-6 text-pretty text-lg">{BIO.short}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <span className="pill">
-              <CzechFlag className="h-2.5 w-[15px] rounded-[2px]" />
-              {PROFILE.location}
-            </span>
-            <span className="pill">{PROFILE.role}</span>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="pill text-chalk transition-colors duration-300 hover:border-neon hover:text-neon"
-            >
-              {PROFILE.email}
-            </a>
-          </div>
+          <p className="mt-8 max-w-[52ch] text-pretty text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.45]">
+            {BIO.short}
+          </p>
         </header>
 
-        <section aria-labelledby="zivotopis" className="mt-16">
-          <h2 id="zivotopis" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
+        <section aria-labelledby="zivotopis" className="shell pb-24">
+          <h2 id="zivotopis" className="sr-only">
             Profil
           </h2>
-          <div className="mt-7 max-w-measure space-y-5">
-            {BIO.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)} className="text-pretty text-[17px] leading-[1.8] text-smoke">
-                {p}
-              </p>
-            ))}
-          </div>
+          <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div className="max-w-measure space-y-6">
+              {BIO.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)} className="soft text-pretty text-lg leading-[1.75]">
+                  {p}
+                </p>
+              ))}
+            </div>
 
-          <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BIO.facts.map((row) => (
-              <div key={row.k} className="rounded-xl border border-line bg-steel p-5">
-                <dt className="eyebrow">{row.k}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-chalk">{row.v}</dd>
+            <dl>
+              {BIO.facts.map((row) => (
+                <div
+                  key={row.k}
+                  className="rule grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t py-3.5 last:border-b"
+                >
+                  <dt className="soft">{row.k}</dt>
+                  <dd className="font-semibold">{row.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section aria-labelledby="oceneni" className="on-deep bg-neon-deep py-24 text-white">
+          <div className="shell">
+            <h2 id="oceneni" className={H2}>
+              Ocenění
+            </h2>
+            <AwardList className="mt-10" />
+
+            <h2 id="media" className={`mt-24 ${H2}`}>
+              Psali o nás
+            </h2>
+            <p className="lead mt-4">
+              Články o projektu Hope To See, kde měl Matyáš Mlnařík na starosti
+              hardware a firmware.
+            </p>
+            <Press className="mt-10" />
+          </div>
+        </section>
+
+        <section aria-labelledby="technologie" className="on-light bg-white py-24 text-night">
+          <div className="shell">
+            <h2 id="technologie" className={H2}>
+              Technologie
+            </h2>
+            <StackTable className="mt-14" />
+          </div>
+        </section>
+
+        <section aria-labelledby="otazky" className="shell py-24">
+          <h2 id="otazky" className={H2}>
+            Otázky a odpovědi
+          </h2>
+          <dl className="mt-10">
+            {FAQ.map((item) => (
+              <div
+                key={item.q}
+                className="rule grid gap-x-16 gap-y-3 border-t py-7 last:border-b lg:grid-cols-2"
+              >
+                <dt className="text-xl font-semibold leading-snug">{item.q}</dt>
+                <dd className="soft max-w-measure leading-[1.7]">{item.a}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        {/* Photos — the only place on the site where they appear. Kept below the
-            profile and toned down: black and white and dimmed until hovered, so
-            the text leads and the photos only back it up. */}
-        <section aria-labelledby="fotografie" className="mt-16">
-          <h2 id="fotografie" className="eyebrow">
+        {/* Photos — the only place on the site where they appear. Last on the page
+            and toned down: small, black and white and dimmed until hovered. */}
+        <section aria-labelledby="fotografie" className="shell pb-24">
+          <h2 id="fotografie" className="text-xl font-semibold">
             Fotografie
           </h2>
-          <div className="mt-5 grid max-w-2xl grid-cols-2 gap-4">
-            {PHOTOS.map((photo, i) => (
-              <figure key={photo.src} className="group overflow-hidden rounded-xl border border-line bg-carbon">
-                <div className="relative aspect-[4/5] w-full">
+          <div className="mt-5 grid max-w-lg grid-cols-2 gap-5">
+            {PHOTOS.map((photo) => (
+              <figure key={photo.src} className="group">
+                <div className="relative aspect-[4/5]">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    priority={i === 0}
-                    sizes="(min-width: 640px) 330px, 50vw"
-                    className="object-cover object-top opacity-50 grayscale transition duration-500 ease-soft group-hover:opacity-100 group-hover:grayscale-0"
+                    sizes="(min-width: 640px) 250px, 50vw"
+                    className="object-cover object-top opacity-50 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                   />
                 </div>
-                <figcaption className="border-t border-line p-3 text-[12px] leading-relaxed text-smoke">
+                <figcaption className="soft mt-2 text-[15px] leading-relaxed">
                   {photo.caption}
                 </figcaption>
               </figure>
             ))}
           </div>
         </section>
-
-        <section aria-labelledby="oceneni" className="mt-16">
-          <h2 id="oceneni" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
-            Ocenění
-          </h2>
-          <ul className="mt-7 grid gap-4 sm:grid-cols-2">
-            {AWARDS.map((a) => (
-              <li key={a.name} className="card p-6">
-                <p className="display text-xl text-chalk">{a.name}</p>
-                <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide2 text-neon">
-                  {a.kind}
-                </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-smoke">{a.note}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="media" className="mt-16">
-          <h2 id="media" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
-            Psali o nás
-          </h2>
-          <p className="lead mt-4">
-            Mediální pokrytí projektu Hope To See, kde měl Matyáš Mlnařík na
-            starosti hardware a firmware.
-          </p>
-          <Press className="mt-7" />
-        </section>
-
-        <section aria-labelledby="technologie" className="mt-16">
-          <h2 id="technologie" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
-            Technologie
-          </h2>
-          <div className="mt-7 grid gap-5 lg:grid-cols-3">
-            {STACK_GROUPS.map((g) => (
-              <div key={g.id} className="card p-6 sm:p-7">
-                <h3 className="display text-xl text-chalk">{g.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-smoke">{g.note}</p>
-                <dl className="mt-5 space-y-3">
-                  {g.items.map((item) => (
-                    <div key={item.k}>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide2 text-neon">
-                        {item.k}
-                      </dt>
-                      <dd className="mt-1 text-[14px] leading-relaxed text-smoke">{item.v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="otazky" className="mt-16">
-          <h2 id="otazky" className="display text-[clamp(1.8rem,4vw,2.8rem)] text-chalk">
-            Otázky a odpovědi
-          </h2>
-          <dl className="mt-7 grid gap-5 lg:grid-cols-2">
-            {FAQ.map((item) => (
-              <div key={item.q} className="card p-6 sm:p-7">
-                <dt className="display text-[clamp(1.05rem,2vw,1.35rem)] text-neon">
-                  {item.q}
-                </dt>
-                <dd className="mt-4 text-[15px] leading-relaxed text-smoke">{item.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <footer className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
-          <Logo className="text-xl" />
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={`mailto:${PROFILE.email}`} className="btn-neon normal-case tracking-normal">
-              {PROFILE.email}
-            </a>
-            <Link href="/" className="btn-outline">
-              Zpět na web
-            </Link>
-          </div>
-        </footer>
       </article>
-    </div>
+      <Footer />
+    </>
   );
 }

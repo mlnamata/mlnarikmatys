@@ -1,66 +1,35 @@
-import { AWARDS } from "@/lib/content";
-import AwardBadge from "@/components/ui/AwardBadge";
+import Press from "@/components/Press";
+import AwardList from "@/components/ui/AwardList";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Reveal from "@/components/ui/Reveal";
 
-const FACTS = [
-  { k: "Role", v: "Hardware a firmware" },
-  { k: "Stack", v: "Embedded C" },
-  { k: "Ocenění", v: `${AWARDS.length}×` },
-  { k: "Stav", v: "Dokončeno" },
-] as const;
-
+/** The main project with everything that belongs to it: work, awards, press. */
 export default function HopeToSee() {
   return (
-    <section id="hope-to-see" className="relative py-20 sm:py-28">
+    <section id="hope-to-see" className="on-deep bg-neon-deep py-24 text-white sm:py-32">
       <div className="shell">
         <SectionHeader
-          num="01"
-          eyebrow="Hlavní projekt"
+          face="left"
           title="Hope To See"
-          lead="Projekt, kde jsem měl na starosti hardware — návrh a stavbu elektroniky, firmware v jazyce C a komunikaci technické části směrem ven."
+          lead="Chytré brýle s umělou inteligencí pro slabozraké. Měl jsem na starosti hardware: návrh a stavbu elektroniky a firmware v jazyce C."
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          <Reveal className="card p-7 sm:p-9">
-            <p className="text-pretty text-lg leading-[1.7] text-chalk">
-              Elektronika, firmware a technická obhajoba na jednom místě. Od
-              schématu a osazení desky po kód, který na ní běží.
-            </p>
-            <p className="lead mt-5">
-              Projekt prošel několika národními soutěžemi a porotami. Před každou
-              z nich jsem obhajoval technické řešení — jak hardware funguje, proč
-              je postavený právě takhle a kde jsou jeho limity.
-            </p>
-
-            <dl className="mt-10 grid grid-cols-2 gap-4">
-              {FACTS.map((row) => (
-                <div
-                  key={row.k}
-                  className="rounded-xl border border-line bg-steel p-5"
-                >
-                  <dt className="eyebrow">{row.k}</dt>
-                  <dd className="display mt-3 text-xl text-neon">{row.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-
-          <Reveal delay={0.08} className="card p-4 sm:p-6">
-            <h3 className="eyebrow px-4 pb-3 pt-3">Ocenění</h3>
-            <ul className="divide-y divide-line">
-              {AWARDS.map((a, i) => (
-                <AwardBadge
-                  key={a.name}
-                  index={i}
-                  name={a.name}
-                  kind={a.kind}
-                  note={a.note}
-                />
-              ))}
-            </ul>
-          </Reveal>
+        <div className="mt-14 grid gap-6 text-lg leading-[1.7] lg:grid-cols-2 lg:gap-16">
+          <p className="max-w-measure text-pretty">
+            Od schématu přes osazení desky až po kód, který na ní běží. Elektronika,
+            firmware i technická obhajoba na jednom místě.
+          </p>
+          <p className="max-w-measure text-pretty">
+            Projekt prošel několika národními soutěžemi. Před každou porotou jsem
+            obhajoval technické řešení: jak hardware funguje, proč je postavený právě
+            takhle a kde jsou jeho limity.
+          </p>
         </div>
+
+        <h3 className="display mt-20 text-[clamp(2.2rem,4.6vw,3.6rem)]">Ocenění</h3>
+        <AwardList className="mt-8" />
+
+        <h3 className="display mt-20 text-[clamp(2.2rem,4.6vw,3.6rem)]">Psali o nás</h3>
+        <Press className="mt-8" />
       </div>
     </section>
   );

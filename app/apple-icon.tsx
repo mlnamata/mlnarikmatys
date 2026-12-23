@@ -1,14 +1,10 @@
 import { ImageResponse } from "next/og";
 import LogoMark from "@/components/ui/LogoMark";
-import { MARK_GRADIENT } from "@/lib/logo";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/**
- * Home-screen icon for iOS: the gradient fills the whole square because iOS
- * rounds the corners itself; only the glyph is drawn on top.
- */
+/** Home-screen icon for iOS: a full black square, because iOS rounds the corners itself. */
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -17,10 +13,12 @@ export default function AppleIcon() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: `linear-gradient(135deg, ${MARK_GRADIENT[0]} 0%, ${MARK_GRADIENT[1]} 55%, ${MARK_GRADIENT[2]} 100%)`,
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#08090C",
         }}
       >
-        <LogoMark tile={false} style={{ width: 180, height: 180 }} />
+        <LogoMark style={{ width: 126, height: 136 }} />
       </div>
     ),
     size

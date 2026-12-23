@@ -1,88 +1,113 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { PROFILE, SECTIONS } from "@/lib/content";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PROFILE, PROFILE_PATH, SECTIONS } from "@/lib/content";
 import Logo from "@/components/ui/Logo";
 import CzechFlag from "@/components/ui/CzechFlag";
 
 export default function Nav() {
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const pathname = usePathname();
+  const home = pathname === "/";
+  const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
-  const [active, setActive] = useState<string>("uvod");
+  /* The section crossing the middle of the screen is the current one. */
+  useEffect(() => {
+    setActive("");
+    if (!home) return;
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+          else setActive((id) => (id === e.target.id ? "" : id));
+        }),
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    SECTIONS.forEach((s) => {
+      const el = document.getElementById(s.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [home]);
 
   useEffect(() => {
-    const targets = SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      Boolean
-    ) as HTMLElement[];
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { threshold: [0.2, 0.5, 0.8], rootMargin: "-20% 0px -40% 0px" }
-    );
-
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
-  }, []);
+  /* On the home page plain anchors, so smooth scrolling picks them up. */
+  const links = [
+    ...SECTIONS.map((s) => ({
+      label: s.label,
+      href: home ? `#${s.id}` : `/#${s.id}`,
+      current: active === s.id ? ("true" as const) : undefined,
+    })),
+    {
+      label: "Profil",
+      href: PROFILE_PATH,
+      current: pathname === PROFILE_PATH ? ("page" as const) : undefined,
+    },
+  ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-night/80 backdrop-blur-xl">
-      <div className="shell flex h-20 items-center justify-between gap-4">
-        <a
-          href="#uvod"
-          aria-label="Matyáš Mlnařík — zpět nahoru"
+    <header className="fixed inset-x-0 top-0 z-50 bg-night text-chalk">
+      <div className="shell flex h-16 items-center justify-between gap-6 sm:h-20">
+        <Link
+          href={home ? "#uvod" : "/"}
+          aria-label={home ? "Matyáš Mlnařík, zpět nahoru" : "Matyáš Mlnařík, úvodní stránka"}
           className="flex shrink-0 items-center gap-2.5"
         >
-          <Logo className="text-xl sm:text-[22px]" />
-          <CzechFlag className="hidden h-3 w-[18px] rounded-[2px] ring-1 ring-line sm:block" />
-        </a>
+          <Logo className="h-10 sm:h-12" />
+          <CzechFlag className="h-3 w-[18px] rounded-[2px]" />
+        </Link>
 
-        {/* Scrolls horizontally on narrow phones instead of wrapping the bar. */}
-        <nav
-          aria-label="Sekce"
-          className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto text-nowrap"
-        >
-          {SECTIONS.map((s, i) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              aria-current={active === s.id ? "true" : undefined}
-              className={`relative shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wide2 transition-colors duration-300 sm:px-4 ${
-                /* "Úvod" only on phones — elsewhere the wordmark links to the top. */
-                i === 0 ? "sm:hidden" : ""
-              } ${active === s.id ? "text-night" : "text-smoke hover:text-chalk"}`}
-            >
-              {active === s.id ? (
-                <motion.span
-                  layoutId="nav-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-neon"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                />
-              ) : null}
-              {s.label}
+        <nav aria-label="Hlavní navigace" className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} aria-current={l.current} className="nav-link">
+              {l.label}
             </a>
           ))}
+          <a href={`mailto:${PROFILE.email}`} className="btn-outline">
+            Napsat e-mail
+          </a>
         </nav>
 
-        <a
-          href={`mailto:${PROFILE.email}`}
-          className="hidden shrink-0 rounded-full border border-line px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wide2 text-chalk transition-all duration-300 ease-soft hover:border-neon hover:bg-neon hover:text-night md:inline-block"
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen((v) => !v)}
+          className="-mr-3 min-h-11 px-3 font-semibold md:hidden"
         >
-          Kontakt
-        </a>
+          {open ? "Zavřít" : "Menu"}
+        </button>
       </div>
 
-      <motion.div style={{ scaleX: progress }} className="h-0.5 origin-left bg-neon" />
+      <nav
+        id="menu"
+        aria-label="Hlavní navigace"
+        hidden={!open}
+        className="shell border-t border-line pb-8 pt-3 md:hidden"
+      >
+        {links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            aria-current={l.current}
+            onClick={() => setOpen(false)}
+            className="display block py-2.5 text-4xl aria-[current]:text-neon"
+          >
+            {l.label}
+          </a>
+        ))}
+        <a href={`mailto:${PROFILE.email}`} className="btn-neon mt-5 w-full">
+          Napsat e-mail
+        </a>
+      </nav>
     </header>
   );
 }

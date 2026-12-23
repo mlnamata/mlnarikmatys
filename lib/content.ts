@@ -7,51 +7,32 @@ export const PROFILE = {
 } as const;
 
 export const SECTIONS = [
-  { id: "uvod", label: "Úvod", num: "00" },
-  { id: "hope-to-see", label: "Projekt", num: "01" },
-  { id: "stack", label: "Stack", num: "02" },
-  { id: "hardware", label: "Hardware", num: "03" },
-  { id: "pristup", label: "Přístup", num: "04" },
+  { id: "hope-to-see", label: "Projekt" },
+  { id: "stack", label: "Stack" },
+  { id: "hardware", label: "Stroje" },
+  { id: "pristup", label: "Přístup" },
 ] as const;
 
-/** Three lines under the hero — what the work actually covers. */
+/** The three disciplines, one per visible face of the logo cube. */
 export const CAPABILITIES = [
   {
     title: "Web",
-    body: "Produkční aplikace v Next.js a Supabase — od datového modelu po deploy.",
+    href: "#stack",
+    face: "top",
+    body: "Aplikace v Next.js a Supabase, od datového modelu až po nasazení.",
   },
   {
     title: "Firmware",
+    href: "#hope-to-see",
+    face: "left",
     body: "Embedded C a návrh elektroniky. Hardware, který musí fungovat napoprvé.",
   },
   {
     title: "Stroje",
+    href: "#hardware",
+    face: "right",
     body: "Stavba CNC a laserových strojů, výroba z oceli a dřeva v reálném měřítku.",
   },
-] as const;
-
-/** Ticker bands — short, punchy, uppercase by design. */
-export const TICKER = [
-  "Next.js",
-  "Embedded C",
-  "Supabase",
-  "CNC",
-  "Firmware",
-  "React 19",
-  "Laser",
-  "Raspberry Pi",
-  "Techta",
-  "FPV",
-] as const;
-
-export const TICKER_ALT = [
-  "Hardware",
-  "Software",
-  "Ocel",
-  "Kód",
-  "Tolerance",
-  "Přesnost",
-  "Hotový výsledek",
 ] as const;
 
 export const AWARDS = [
@@ -168,9 +149,7 @@ export const STACK_GROUPS: StackGroup[] = [
 
 export const HARDWARE = [
   {
-    num: "01",
     title: "Stavba strojů",
-    tag: "Mechatronika",
     body: "Návrh a stavba strojů od rámu po firmware. Krokové motory, lineární vedení, kalibrace geometrie a řídicí elektronika.",
     items: [
       "CNC routery",
@@ -181,9 +160,7 @@ export const HARDWARE = [
     ],
   },
   {
-    num: "02",
     title: "Výroba a design",
-    tag: "Materiál",
     body: "Práce s materiálem v reálném měřítku — těžké ocelové profily, masivní dřevo a tištěné přípravky, které drží toleranci.",
     items: [
       "Těžké ocelové profily",
@@ -194,9 +171,7 @@ export const HARDWARE = [
     ],
   },
   {
-    num: "03",
     title: "Architektura a rekonstrukce",
-    tag: "Data a analýza",
     body: "Architektonická a rozpočtová analýza historických objektů. Surová data, čitelně strukturovaná — od záměru po realizovatelný odhad.",
     items: [
       "Pasport objektu",
@@ -210,30 +185,28 @@ export const HARDWARE = [
 export const PASSIONS = [
   {
     title: "Sport",
-    meta: "Hokej · Golf · Florbal · Tenis",
+    meta: "Hokej, golf, florbal, tenis",
     body: "Kombinace rychlé týmové dynamiky, fyzické výdrže a mechanické přesnosti.",
   },
   {
     title: "Poker a teorie her",
-    meta: "Riziko · Pravděpodobnost · Strategie",
+    meta: "Riziko, pravděpodobnost, strategie",
     body: "Řízení rizika a rozhodování pod tlakem neúplné informace.",
   },
   {
     title: "FPV drony",
-    meta: "Vlastní buildy · Pohyb",
+    meta: "Vlastní buildy, pohyb",
     body: "Vysokorychlostní přesnost, vlastní hardware a čtení dynamiky v reálném čase.",
   },
   {
     title: "IoT a chytrá domácnost",
-    meta: "Raspberry Pi · Senzorové sítě",
+    meta: "Raspberry Pi, senzorové sítě",
     body: "Rozšíření Raspberry Pi expertízy do vlastních systémů a senzorových sítí.",
   },
 ] as const;
 
-export const MANIFESTO = {
-  lead: "Software a hardware nejsou dvě disciplíny. Je to jeden systém —",
-  accent: "kód, který ovládá pohyb, a materiál, který drží toleranci.",
-} as const;
+export const MANIFESTO =
+  "Software a hardware nejsou dvě disciplíny. Je to jeden systém: kód, který ovládá pohyb, a materiál, který drží toleranci.";
 
 /** Canonical origin — used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL =

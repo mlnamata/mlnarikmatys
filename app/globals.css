@@ -22,10 +22,10 @@
     overflow-x: hidden;
   }
 
-  /* Anchor jumps must clear the fixed header (native fallback for Lenis). */
+  /* Anchor jumps must clear the fixed header; Lenis reads this too. */
   section[id],
   footer[id] {
-    scroll-margin-top: 5rem;
+    @apply scroll-mt-16 sm:scroll-mt-20;
   }
 
   img,
@@ -82,63 +82,80 @@
     @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
   }
 
-  /* Poster type: heavy, uppercase, set tight. */
-  /* Anton stacks its diacritics high — 1.0 leading keeps Á/Š/Ř clear of the
-     line above without loosening the poster look. */
+  /* Poster type. Anton stacks its diacritics high — multi-line headings need
+     this leading to keep Á/Š/Ř clear of the line above. */
   .display {
-    @apply font-display uppercase leading-[1] tracking-tight2;
+    @apply font-display uppercase leading-[1.12] tracking-[-0.01em];
   }
 
-  .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-wide2 text-smoke;
+  /* Secondary text and hairlines follow the colour of the section they sit in,
+     so the same list works on black, blue and light. */
+  .soft {
+    color: color-mix(in srgb, currentColor var(--soft, 78%), transparent);
+  }
+  .rule {
+    border-color: color-mix(in srgb, currentColor 26%, transparent);
   }
 
   .lead {
-    @apply max-w-measure text-[17px] leading-[1.7] text-smoke sm:text-lg;
+    @apply soft max-w-measure text-pretty text-lg leading-[1.65] sm:text-xl sm:leading-[1.6];
   }
 
-  /* Outlined numerals — the poster counterpoint to the solid headlines. */
-  .stroke-text {
-    color: transparent;
-    -webkit-text-stroke: 1.5px #00a3ff;
-  }
-
-  .pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide2 text-smoke;
-  }
-
-  .btn-neon {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-neon px-7 py-4 text-[13px] font-bold uppercase tracking-wide2 text-night shadow-neon-sm transition-all duration-300 ease-soft hover:bg-neon-bright hover:shadow-neon active:scale-[0.98];
-  }
-
+  .btn-neon,
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-transparent px-7 py-4 text-[13px] font-bold uppercase tracking-wide2 text-chalk transition-all duration-300 ease-soft hover:border-neon hover:text-neon active:scale-[0.98];
+    @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-colors duration-200;
+  }
+  .btn-neon {
+    @apply bg-neon text-night hover:bg-chalk;
+  }
+  .btn-outline {
+    @apply border border-smoke text-chalk hover:border-chalk hover:bg-chalk hover:text-night;
   }
 
-  /* Cards flip to a neon sticker on hover — the site's one signature move. */
-  .card {
-    @apply rounded-2xl border border-line bg-carbon transition-all duration-500 ease-soft;
+  .link {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  .card-flip {
-    @apply hover:-translate-y-1 hover:border-neon hover:bg-neon hover:text-night hover:shadow-neon-sm;
+  .nav-link {
+    @apply py-2 font-medium decoration-neon decoration-2 underline-offset-8 hover:underline aria-[current]:underline;
   }
 
-  .no-scrollbar {
-    scrollbar-width: none;
+  /* Focus rings and muted text per background. On deep blue only full white
+     has enough contrast for body text, so nothing is muted there. */
+  .on-blue :focus-visible,
+  .on-light :focus-visible {
+    outline-color: #08090c;
   }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  .on-deep {
+    --soft: 100%;
+  }
+  .on-deep :focus-visible {
+    outline-color: #ffffff;
+  }
+  .on-dark :focus-visible {
+    outline-color: #00a3ff;
   }
 
-  .link-underline {
-    @apply relative inline-block;
+  /* The hero cube: assembled once on load, opened a little under the pointer. */
+  .cube-face {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: cube-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
-  .link-underline::after {
-    content: "";
-    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-neon transition-transform duration-500 ease-soft;
+  @keyframes cube-in {
+    from {
+      transform: translate(var(--dx), var(--dy));
+      opacity: 0;
+    }
   }
-  .link-underline:hover::after {
-    @apply origin-left scale-x-100;
+  @media (hover: hover) {
+    .cube:hover .cube-face {
+      transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cube-face {
+      animation: none;
+      transition: none;
+    }
   }
 }

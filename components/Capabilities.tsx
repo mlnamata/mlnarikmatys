@@ -1,27 +1,33 @@
 import { CAPABILITIES } from "@/lib/content";
-import Reveal from "@/components/ui/Reveal";
+import FaceCube, { type Face } from "@/components/ui/FaceCube";
 
-/** Three blocks straight under the ticker — what the work actually covers. */
+/* The cube unfolded: each discipline is one face and keeps its colour in the
+   section it leads to. */
+const PANEL: Record<Face, string> = {
+  top: "on-light bg-white text-night",
+  left: "on-deep bg-neon-deep text-white",
+  right: "on-blue bg-neon text-night",
+};
+
 export default function Capabilities() {
   return (
-    <section className="py-16 sm:py-20">
-      <div className="shell grid gap-5 sm:grid-cols-3">
-        {CAPABILITIES.map((c, i) => (
-          <Reveal key={c.title} delay={i * 0.07} className="card card-flip group p-7 sm:p-8">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="display text-2xl text-neon transition-colors duration-500 group-hover:text-night">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="display text-[clamp(1.6rem,3vw,2.2rem)] text-chalk transition-colors duration-500 group-hover:text-night">
+    <section aria-label="Co dělám" className="pb-24 sm:pb-32">
+      <ul className="grid md:grid-cols-3">
+        {CAPABILITIES.map((c) => (
+          <li key={c.title} className={PANEL[c.face]}>
+            <a
+              href={c.href}
+              className="group flex h-full flex-col px-5 py-10 -outline-offset-8 sm:px-8 md:min-h-[26rem] lg:px-12 lg:py-12"
+            >
+              <FaceCube face={c.face} className="h-20 w-auto self-start md:h-24" />
+              <span className="display mt-10 text-[clamp(3rem,6.4vw,6rem)] decoration-[0.05em] underline-offset-[0.14em] group-hover:underline md:mt-auto">
                 {c.title}
               </span>
-            </div>
-            <p className="mt-6 text-[15px] leading-relaxed text-smoke transition-colors duration-500 group-hover:text-night/80">
-              {c.body}
-            </p>
-          </Reveal>
+              <span className="mt-3 max-w-[40ch] text-pretty text-lg leading-relaxed">{c.body}</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

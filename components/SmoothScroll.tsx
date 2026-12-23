@@ -36,8 +36,8 @@ export default function SmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      // -80px = the fixed header height, so section titles are not hidden under it.
-      lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.1 });
+      // Lenis honours scroll-margin-top, which already clears the fixed header.
+      lenis.scrollTo(el as HTMLElement, { duration: 1.1 });
     };
 
     document.addEventListener("click", onAnchor);

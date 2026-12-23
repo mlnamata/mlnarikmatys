@@ -93,13 +93,13 @@ export default function RootLayout({
         <JsonLd />
         <SmoothScroll />
         <a
-          href="#uvod"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-neon focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:uppercase focus:text-night"
+          href="#obsah"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-md focus:bg-neon focus:px-5 focus:py-2 focus:font-semibold focus:text-night"
         >
           Přeskočit na obsah
         </a>
         <Nav />
-        <main>{children}</main>
+        <main id="obsah">{children}</main>
       </body>
     </html>
   );

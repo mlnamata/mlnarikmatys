@@ -1,57 +1,34 @@
 import Link from "next/link";
 import { PROFILE, PROFILE_PATH } from "@/lib/content";
-import Reveal from "@/components/ui/Reveal";
 import CzechFlag from "@/components/ui/CzechFlag";
 
 export default function Footer() {
   return (
-    <footer id="kontakt" className="relative overflow-hidden py-20 sm:py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[460px] bg-[radial-gradient(60%_100%_at_50%_100%,rgba(0,163,255,0.20),transparent_70%)]"
-      />
+    <footer id="kontakt" className="on-deep bg-neon-deep pb-8 pt-24 text-white sm:pt-32">
+      <div className="shell">
+        <h2 className="display text-balance text-[clamp(3.4rem,12vw,11rem)]">
+          Pojďme něco postavit
+        </h2>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="mt-8 inline-block break-words text-[clamp(1.5rem,4vw,3rem)] font-semibold leading-tight underline decoration-2 underline-offset-8 hover:decoration-4"
+        >
+          {PROFILE.email}
+        </a>
 
-      <div className="shell relative">
-        <Reveal>
-          <p className="eyebrow">Kontakt</p>
-        </Reveal>
-
-        <Reveal delay={0.06}>
-          <h2 className="display mt-5 text-balance text-[clamp(2.8rem,10vw,8rem)] text-chalk">
-            Pojďme něco <span className="text-neon">postavit</span>
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.12}>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${PROFILE.email}`} className="btn-neon normal-case tracking-normal">
-              {PROFILE.email}
-            </a>
-            <span className="pill">
-              <CzechFlag className="h-2.5 w-[15px] rounded-[2px]" />
-              {PROFILE.location}
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-[11px] font-semibold uppercase tracking-wide2 text-smoke sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {PROFILE.name} — {PROFILE.role}
+        <div className="rule mt-24 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3">
+            <CzechFlag className="h-3 w-[18px]" />
+            {PROFILE.name}, {new Date().getFullYear()}
           </p>
-          <span className="flex flex-wrap items-center gap-6">
-            <Link
-              href={PROFILE_PATH}
-              className="link-underline transition-colors duration-300 hover:text-chalk"
-            >
+          <p className="flex gap-6">
+            <Link href={PROFILE_PATH} className="link">
               Profil
             </Link>
-            <a
-              href="#uvod"
-              className="link-underline transition-colors duration-300 hover:text-chalk"
-            >
+            <a href="#obsah" className="link">
               Zpět nahoru
             </a>
-          </span>
+          </p>
         </div>
       </div>
     </footer>
