@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
+  AWARDS,
   BIO,
   FAQ,
   PHOTOS,
+  PRESS,
   PROFILE,
   PROFILE_PATH,
   SITE_URL,
@@ -11,10 +13,11 @@ import {
 import Footer from "@/components/Footer";
 import Press from "@/components/Press";
 import { ProfileJsonLd } from "@/components/JsonLd";
+import Heading from "@/components/ui/Heading";
+import { Plus } from "@/components/ui/Icons";
 import AwardList from "@/components/ui/AwardList";
 import StackTable from "@/components/ui/StackTable";
 
-const H2 = "display text-balance text-[clamp(2.8rem,7vw,6rem)]";
 const TITLE = `Kdo je ${PROFILE.name}?`;
 
 export const metadata: Metadata = {
@@ -44,108 +47,102 @@ export default function ProfilePage() {
   return (
     <>
       <ProfileJsonLd />
-      <article className="pt-32 sm:pt-44">
-        <header className="shell pb-20">
-          <h1 className="display text-balance text-[clamp(3rem,9.5vw,8.5rem)] leading-[1.24]">
-            Kdo je {PROFILE.name}?
-          </h1>
-          <p className="mt-8 max-w-[52ch] text-pretty text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.45]">
+      <article className="pt-32 lg:pt-44">
+        <header className="shell pb-16 lg:pb-24">
+          <Heading as="h1" className="max-w-[12em] text-[clamp(2.85rem,8vw,7.25rem)]">
+            {TITLE}
+          </Heading>
+          <p className="soft mt-8 max-w-[44rem] text-pretty text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
             {BIO.short}
           </p>
         </header>
 
-        <section aria-labelledby="zivotopis" className="shell pb-24">
-          <h2 id="zivotopis" className="sr-only">
-            Profil
-          </h2>
-          <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div className="max-w-measure space-y-6">
-              {BIO.paragraphs.map((p) => (
-                <p key={p.slice(0, 24)} className="soft text-pretty text-lg leading-[1.75]">
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            <dl>
-              {BIO.facts.map((row) => (
-                <div
-                  key={row.k}
-                  className="rule grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-t py-3.5 last:border-b"
-                >
-                  <dt className="soft">{row.k}</dt>
-                  <dd className="font-semibold">{row.v}</dd>
-                </div>
-              ))}
-            </dl>
+        <section
+          aria-label="Profil"
+          className="shell grid gap-x-16 gap-y-12 pb-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pb-36"
+        >
+          <div className="soft max-w-[40rem] space-y-6">
+            {BIO.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)} className="text-pretty text-lg leading-[1.7]">
+                {p}
+              </p>
+            ))}
           </div>
-        </section>
-
-        <section aria-labelledby="oceneni" className="on-deep bg-neon-deep py-24 text-white">
-          <div className="shell">
-            <h2 id="oceneni" className={H2}>
-              Ocenění
-            </h2>
-            <AwardList className="mt-10" />
-
-            <h2 id="media" className={`mt-24 ${H2}`}>
-              Psali o nás
-            </h2>
-            <p className="lead mt-4">
-              Články o projektu Hope To See, kde měl Matyáš Mlnařík na starosti
-              hardware a firmware.
-            </p>
-            <Press className="mt-10" />
-          </div>
-        </section>
-
-        <section aria-labelledby="technologie" className="on-light bg-white py-24 text-night">
-          <div className="shell">
-            <h2 id="technologie" className={H2}>
-              Technologie
-            </h2>
-            <StackTable className="mt-14" />
-          </div>
-        </section>
-
-        <section aria-labelledby="otazky" className="shell py-24">
-          <h2 id="otazky" className={H2}>
-            Otázky a odpovědi
-          </h2>
-          <dl className="mt-10">
-            {FAQ.map((item) => (
-              <div
-                key={item.q}
-                className="rule grid gap-x-16 gap-y-3 border-t py-7 last:border-b lg:grid-cols-2"
-              >
-                <dt className="text-xl font-semibold leading-snug">{item.q}</dt>
-                <dd className="soft max-w-measure leading-[1.7]">{item.a}</dd>
+          <dl className="self-start rounded-[1.75rem] bg-white px-7 py-3">
+            {BIO.facts.map((row) => (
+              <div key={row.k} className="rule border-b py-4 last:border-b-0">
+                <dt className="soft text-[15px]">{row.k}</dt>
+                <dd className="mt-0.5 text-lg font-semibold tracking-[-0.01em]">{row.v}</dd>
               </div>
             ))}
           </dl>
         </section>
 
+        <section aria-labelledby="oceneni" className="shell pb-24 lg:pb-36">
+          <Heading id="oceneni" count={AWARDS.length}>
+            Ocenění.
+          </Heading>
+          <AwardList className="mt-12" />
+        </section>
+
+        <section aria-labelledby="media" className="shell pb-24 lg:pb-36">
+          <Heading id="media" count={PRESS.length}>
+            Psali o nás.
+          </Heading>
+          <p className="soft mt-5 max-w-[38rem] text-lg leading-relaxed">
+            Články o projektu Hope To See, kde měl Matyáš Mlnařík na starosti hardware a
+            firmware.
+          </p>
+          <Press className="mt-10" />
+        </section>
+
+        <section
+          aria-labelledby="technologie"
+          className="on-dark rounded-[2rem] bg-night py-24 text-chalk md:rounded-[3.5rem] lg:py-36"
+        >
+          <div className="shell">
+            <Heading id="technologie">Technologie.</Heading>
+            <StackTable className="mt-16" />
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="otazky"
+          className="shell grid gap-x-12 gap-y-10 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:py-36"
+        >
+          <Heading id="otazky">Otázky.</Heading>
+          <div className="rule border-t">
+            {FAQ.map((item, i) => (
+              <details key={item.q} open={i === 0} className="group rule border-b">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-semibold leading-snug tracking-[-0.02em] sm:text-2xl [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <Plus className="h-5 w-5 shrink-0 text-neon-deep transition-transform duration-300 group-open:rotate-45" />
+                </summary>
+                <p className="soft max-w-[42rem] pb-7 text-pretty text-lg leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* Photos — the only place on the site where they appear. Last on the page
-            and toned down: small, black and white and dimmed until hovered. */}
-        <section aria-labelledby="fotografie" className="shell pb-24">
-          <h2 id="fotografie" className="text-xl font-semibold">
-            Fotografie
+            and toned down: small, black and white and faded until hovered. */}
+        <section aria-labelledby="fotografie" className="shell pb-28 lg:pb-40">
+          <h2 id="fotografie" className="soft text-lg sm:text-xl">
+            Fotografie.
           </h2>
-          <div className="mt-5 grid max-w-lg grid-cols-2 gap-5">
+          <div className="mt-5 grid max-w-lg grid-cols-2 gap-6">
             {PHOTOS.map((photo) => (
               <figure key={photo.src} className="group">
-                <div className="relative aspect-[4/5]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes="(min-width: 640px) 250px, 50vw"
-                    className="object-cover object-top opacity-50 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                    className="object-cover object-top opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                   />
                 </div>
-                <figcaption className="soft mt-2 text-[15px] leading-relaxed">
-                  {photo.caption}
-                </figcaption>
+                <figcaption className="soft mt-3 text-[15px] leading-relaxed">{photo.caption}</figcaption>
               </figure>
             ))}
           </div>

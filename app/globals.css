@@ -3,43 +3,34 @@
 @tailwind utilities;
 
 @layer base {
-  /* --font-display / --font-sans are injected by next/font on <html>. */
-
-  * {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+  /* --font-sans is injected by next/font on <html>. */
 
   html {
-    background: #08090c;
-    color-scheme: dark;
-    overflow-x: hidden;
+    @apply bg-chalk;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-night font-sans text-chalk antialiased;
-    overflow-x: hidden;
+    @apply overflow-x-clip bg-chalk font-sans text-night antialiased;
   }
 
-  /* Anchor jumps must clear the fixed header; Lenis reads this too. */
-  section[id],
-  footer[id] {
-    @apply scroll-mt-16 sm:scroll-mt-20;
+  /* Anchor jumps must clear the floating bar; Lenis reads this too. Sections
+     bring their own top padding, the ones without it need the full distance. */
+  [id] {
+    scroll-margin-top: 6rem;
   }
-
-  img,
-  svg,
-  video,
-  canvas,
-  table {
-    max-width: 100%;
+  #uvod,
+  #obsah,
+  #sluzby,
+  #oceneni,
+  #kontakt {
+    scroll-margin-top: 0;
   }
 
   :focus-visible {
-    outline: 2px solid #00a3ff;
+    outline: 3px solid #0057ff;
     outline-offset: 3px;
-    border-radius: 2px;
   }
 
   ::selection {
@@ -47,31 +38,10 @@
     color: #08090c;
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #08090c;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #23262f;
-    border: 3px solid #08090c;
-    border-radius: 5px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #00a3ff;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
   }
@@ -79,83 +49,56 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[85rem] px-5 sm:px-10;
   }
 
-  /* Poster type. Anton stacks its diacritics high — multi-line headings need
-     this leading to keep Á/Š/Ř clear of the line above. */
-  .display {
-    @apply font-display uppercase leading-[1.12] tracking-[-0.01em];
+  /* Large type: sentence case, set tight. The size comes from the caller. */
+  .title {
+    @apply font-semibold leading-[1.02] tracking-[-0.04em];
+    word-spacing: -0.06em;
   }
 
-  /* Secondary text and hairlines follow the colour of the section they sit in,
-     so the same list works on black, blue and light. */
+  /* Secondary text and hairlines follow the colour of the surface they sit on. */
   .soft {
-    color: color-mix(in srgb, currentColor var(--soft, 78%), transparent);
+    color: color-mix(in srgb, currentColor 70%, transparent);
   }
   .rule {
-    border-color: color-mix(in srgb, currentColor 26%, transparent);
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
   }
 
-  .lead {
-    @apply soft max-w-measure text-pretty text-lg leading-[1.65] sm:text-xl sm:leading-[1.6];
-  }
-
-  .btn-neon,
-  .btn-outline {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-colors duration-200;
-  }
   .btn-neon {
-    @apply bg-neon text-night hover:bg-chalk;
+    @apply inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-neon px-7 text-[17px] font-semibold text-night transition-colors duration-200 hover:bg-neon-bright;
   }
-  .btn-outline {
-    @apply border border-smoke text-chalk hover:border-chalk hover:bg-chalk hover:text-night;
+
+  .btn-round {
+    @apply flex h-12 w-12 items-center justify-center rounded-full bg-night/[0.08] transition-colors hover:bg-night hover:text-white disabled:pointer-events-none disabled:opacity-35;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold decoration-2 underline-offset-[6px] hover:underline;
   }
 
   .link {
     @apply underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  .nav-link {
-    @apply py-2 font-medium decoration-neon decoration-2 underline-offset-8 hover:underline aria-[current]:underline;
-  }
-
-  /* Focus rings and muted text per background. On deep blue only full white
-     has enough contrast for body text, so nothing is muted there. */
-  .on-blue :focus-visible,
-  .on-light :focus-visible {
-    outline-color: #08090c;
-  }
-  .on-deep {
-    --soft: 100%;
-  }
-  .on-deep :focus-visible {
-    outline-color: #ffffff;
-  }
   .on-dark :focus-visible {
     outline-color: #00a3ff;
   }
 
-  /* The hero cube: assembled once on load, opened a little under the pointer. */
-  .cube-face {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    animation: cube-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* The row starts on the page's left edge but scrolls out to the screen's. */
+  .award-row {
+    --edge: max(1.25rem, calc((100vw - 85rem) / 2 + 2.5rem));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
   }
-  @keyframes cube-in {
-    from {
-      transform: translate(var(--dx), var(--dy));
-      opacity: 0;
-    }
+  .award-row::-webkit-scrollbar {
+    display: none;
   }
-  @media (hover: hover) {
-    .cube:hover .cube-face {
-      transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25));
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cube-face {
-      animation: none;
-      transition: none;
+  @media (min-width: 640px) {
+    .award-row {
+      --edge: max(2.5rem, calc((100vw - 85rem) / 2 + 2.5rem));
     }
   }
 }

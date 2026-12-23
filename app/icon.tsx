@@ -4,7 +4,7 @@ import LogoMark from "@/components/ui/LogoMark";
 export const size = { width: 96, height: 96 };
 export const contentType = "image/png";
 
-/** Favicon: the cube on black, so its white top also shows in light tab bars. */
+/** Favicon: the mark on black, so its white square also shows in light tab bars. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -19,7 +19,7 @@ export default function Icon() {
           borderRadius: 20,
         }}
       >
-        <LogoMark style={{ width: 79, height: 86 }} />
+        <LogoMark style={{ width: 72, height: 72 }} />
       </div>
     ),
     size

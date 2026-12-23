@@ -10,11 +10,14 @@ export const OG_ALT = `${PROFILE.name} — ${PROFILE.role}`;
 const font = (file: string) => readFile(join(process.cwd(), "assets", "fonts", file));
 
 /**
- * The share card: the name on the left, the M² cube on the right.
+ * The share card: the name on the left, the M² mark on the right.
  * Landscape 1.91:1 so Facebook, LinkedIn and X show it uncropped.
  */
 export async function renderOgImage(line: string) {
-  const [anton, inter] = await Promise.all([font("Anton-Regular.ttf"), font("Inter-Medium.ttf")]);
+  const [medium, semibold] = await Promise.all([
+    font("HostGrotesk-500.ttf"),
+    font("HostGrotesk-600.ttf"),
+  ]);
   const host = new URL(SITE_URL).host.replace(/^www\./, "");
 
   return new ImageResponse(
@@ -27,9 +30,9 @@ export async function renderOgImage(line: string) {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 80px",
-          background: "#08090C",
-          color: "#F3F5F9",
-          fontFamily: "Inter",
+          background: "#F3F5F9",
+          color: "#08090C",
+          fontFamily: "Host Grotesk",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -37,26 +40,26 @@ export async function renderOgImage(line: string) {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontFamily: "Anton",
-              fontSize: 158,
-              lineHeight: 1.2,
-              textTransform: "uppercase",
+              fontSize: 148,
+              fontWeight: 600,
+              letterSpacing: -7,
+              lineHeight: 1.05,
             }}
           >
             <span>Matyáš</span>
-            <span>Mlnařík</span>
+            <span>Mlnařík.</span>
           </div>
-          <div style={{ fontSize: 32, marginTop: 24 }}>{line}</div>
-          <div style={{ fontSize: 28, marginTop: 10, color: "#00A3FF" }}>{host}</div>
+          <div style={{ fontSize: 34, marginTop: 36 }}>{line}</div>
+          <div style={{ fontSize: 28, marginTop: 10, color: "#0057FF" }}>{host}</div>
         </div>
-        <LogoMark style={{ width: 408, height: 442 }} />
+        <LogoMark tone="light" style={{ width: 400, height: 400 }} />
       </div>
     ),
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Anton", data: anton, weight: 400, style: "normal" },
-        { name: "Inter", data: inter, weight: 500, style: "normal" },
+        { name: "Host Grotesk", data: medium, weight: 500, style: "normal" },
+        { name: "Host Grotesk", data: semibold, weight: 600, style: "normal" },
       ],
     }
   );

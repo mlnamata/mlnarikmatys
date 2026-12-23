@@ -18,7 +18,7 @@ export default function AppleIcon() {
           background: "#08090C",
         }}
       >
-        <LogoMark style={{ width: 126, height: 136 }} />
+        <LogoMark style={{ width: 124, height: 124 }} />
       </div>
     ),
     size

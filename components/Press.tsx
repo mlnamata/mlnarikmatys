@@ -1,4 +1,5 @@
 import { PRESS } from "@/lib/content";
+import { External } from "@/components/ui/Icons";
 
 const DATE_FORMAT = new Intl.DateTimeFormat("cs-CZ", {
   day: "numeric",
@@ -17,20 +18,25 @@ function label(date: string) {
  */
 export default function Press({ className = "" }: { className?: string }) {
   return (
-    <ul className={`grid gap-x-10 gap-y-10 lg:grid-cols-3 ${className}`}>
+    <ul className={`grid gap-6 lg:grid-cols-3 ${className}`}>
       {PRESS.map((item) => (
         <li key={item.url}>
-          <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
-            <span className="flex items-baseline justify-between gap-4">
-              <span className="display text-[1.9rem] leading-[1.15]">{item.outlet}</span>
-              <time dateTime={item.date} className="soft text-[15px]">
-                {label(item.date)}
-              </time>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex h-full flex-col rounded-[1.75rem] bg-white p-7 text-night transition-shadow duration-300 hover:shadow-float"
+          >
+            <span className="flex items-center justify-between gap-4">
+              <span className="title text-[1.7rem] leading-tight">{item.outlet}</span>
+              <External className="h-5 w-5 shrink-0" />
             </span>
-            <span className="mt-3 block text-pretty text-lg font-semibold leading-snug underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-200 group-hover:decoration-current">
+            <time dateTime={item.date} className="soft mt-10 text-[15px]">
+              {label(item.date)}
+            </time>
+            <span className="mt-2 text-pretty text-xl font-semibold leading-snug tracking-[-0.02em]">
               {item.title}
             </span>
-            <span className="soft mt-2 block leading-relaxed">{item.note}</span>
           </a>
         </li>
       ))}

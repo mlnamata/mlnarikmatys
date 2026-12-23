@@ -8,31 +8,70 @@ export const PROFILE = {
 
 export const SECTIONS = [
   { id: "hope-to-see", label: "Projekt" },
-  { id: "stack", label: "Stack" },
-  { id: "hardware", label: "Stroje" },
-  { id: "pristup", label: "Přístup" },
+  { id: "sluzby", label: "Co umím" },
+  { id: "oceneni", label: "Ocenění" },
+  { id: "o-mne", label: "O mně" },
 ] as const;
 
-/** The three disciplines, one per visible face of the logo cube. */
-export const CAPABILITIES = [
+/** What the work covers — one row each, in the dark panel on the homepage. */
+export const SERVICES = [
   {
-    title: "Web",
-    href: "#stack",
-    face: "top",
-    body: "Aplikace v Next.js a Supabase, od datového modelu až po nasazení.",
+    art: "web",
+    label: "Weby a aplikace",
+    title: "Web, který běží v produkci.",
+    body: "Aplikace v Next.js a Supabase, od datového modelu až po nasazení. Děláme je s bratrem ve dvou, s rozdělenými rolemi a společným standardem.",
   },
   {
-    title: "Firmware",
-    href: "#hope-to-see",
-    face: "left",
-    body: "Embedded C a návrh elektroniky. Hardware, který musí fungovat napoprvé.",
+    art: "board",
+    label: "Elektronika a firmware",
+    title: "Od schématu po kód na desce.",
+    body: "Návrh a osazení elektroniky a firmware v jazyce C. Hardware, který musí fungovat napoprvé.",
   },
   {
-    title: "Stroje",
-    href: "#hardware",
-    face: "right",
-    body: "Stavba CNC a laserových strojů, výroba z oceli a dřeva v reálném měřítku.",
+    art: "machine",
+    label: "Stavba strojů",
+    title: "CNC, laser i pásová pila.",
+    body: "Stroje od rámu po řízení: krokové motory, lineární vedení, kalibrace geometrie a řídicí elektronika.",
   },
+  {
+    art: "material",
+    label: "Výroba a design",
+    title: "Ocel, dřevo a 3D tisk.",
+    body: "Těžké ocelové profily, masivní dřevo a tištěné přípravky, které drží toleranci. Umím i restaurovat.",
+  },
+  {
+    art: "house",
+    label: "Architektura a rekonstrukce",
+    title: "Starý dům převedený na čísla.",
+    body: "Pasport objektu, rozpočtová analýza a fázování rekonstrukce historických budov, od záměru po realizovatelný odhad.",
+  },
+] as const;
+
+/** A real sequence, so it is the one place on the site with numbers. */
+export const PROCESS = [
+  { title: "Zadání", body: "Ujasníme si, co má výsledek umět." },
+  { title: "Návrh", body: "Vznikne rychlý prototyp, na kterém jde nápad vyzkoušet." },
+  { title: "Kontrola", body: "AI mi pomáhá psát, ale poslední slovo má vždy člověk." },
+  {
+    title: "Test a nasazení",
+    body: "Okrajové případy, výkon a přístupnost. Právě tahle část dělí demo od produktu.",
+  },
+] as const;
+
+/** Names only; the full table with details lives on the profile page. */
+export const TOOLS = [
+  "Next.js",
+  "React 19",
+  "Supabase",
+  "Tailwind CSS",
+  "Node.js",
+  "Vercel",
+  "Embedded C",
+  "Raspberry Pi",
+  "Cursor",
+  "Claude Code",
+  "Lovable",
+  "Ollama",
 ] as const;
 
 export const AWARDS = [
@@ -147,41 +186,6 @@ export const STACK_GROUPS: StackGroup[] = [
   },
 ];
 
-export const HARDWARE = [
-  {
-    title: "Stavba strojů",
-    body: "Návrh a stavba strojů od rámu po firmware. Krokové motory, lineární vedení, kalibrace geometrie a řídicí elektronika.",
-    items: [
-      "CNC routery",
-      "Laserové gravírky",
-      "Pásové pily",
-      "Stepper drivery",
-      "Lineární vedení",
-    ],
-  },
-  {
-    title: "Výroba a design",
-    body: "Práce s materiálem v reálném měřítku — těžké ocelové profily, masivní dřevo a tištěné přípravky, které drží toleranci.",
-    items: [
-      "Těžké ocelové profily",
-      "Masivní dřevo",
-      "Restaurování — kyselina šťavelová",
-      "3D tištěné přípravky",
-      "Techta — heavy-duty nářadí",
-    ],
-  },
-  {
-    title: "Architektura a rekonstrukce",
-    body: "Architektonická a rozpočtová analýza historických objektů. Surová data, čitelně strukturovaná — od záměru po realizovatelný odhad.",
-    items: [
-      "Pasport objektu",
-      "Rozpočtová analýza",
-      "Fázování rekonstrukce",
-      "Dokumentace stavu",
-    ],
-  },
-] as const;
-
 export const PASSIONS = [
   {
     title: "Sport",
@@ -204,9 +208,6 @@ export const PASSIONS = [
     body: "Rozšíření Raspberry Pi expertízy do vlastních systémů a senzorových sítí.",
   },
 ] as const;
-
-export const MANIFESTO =
-  "Software a hardware nejsou dvě disciplíny. Je to jeden systém: kód, který ovládá pohyb, a materiál, který drží toleranci.";
 
 /** Canonical origin — used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL =

@@ -1,8 +1,9 @@
 # mlnarikmatyas
 
 Osobní portfolio — **Matyáš Mlnařík**, Lead Developer · Software & Hardware.
-Web vychází z loga M²: izometrické krychle, jejíž tři viditelné stěny odpovídají
-třem oborům (web, firmware, stroje) a barví i jejich sekce.
+Světlý one-pager s velkým těsným písmem, zaoblenými tmavými plochami a plovoucím
+menu. Vizuální znak je mocnina z loga M²: modrý čtvereček u nadpisu říká, kolik
+položek sekce má.
 
 ## Stack
 
@@ -11,7 +12,7 @@ třem oborům (web, firmware, stroje) a barví i jejich sekce.
 | Framework  | Next.js 15 (App Router) + React 19 |
 | Styling    | Tailwind CSS 3.4                   |
 | Scroll     | Lenis                              |
-| Typografie | Anton (display), Inter (text)      |
+| Typografie | Host Grotesk                       |
 | Jazyk      | TypeScript (strict)                |
 
 ## Spuštění
@@ -29,21 +30,21 @@ npm start        # produkční server
 app/
   layout.tsx        fonty, metadata, globální vrstvy (scroll, nav)
   page.tsx          složení sekcí
-  globals.css       design tokeny, .shell / .display / .lead / .soft / .rule
+  globals.css       design tokeny, .shell / .title / .soft / .rule, tlačítka
 components/
-  Hero.tsx          jméno a velká krychle M²
-  Capabilities.tsx  tři stěny krychle: web, firmware, stroje
-  HopeToSee.tsx     hlavní projekt, ocenění, články
-  Stack.tsx         nástroje a infrastruktura
-  Hardware.tsx      stroje, výroba, analýza objektů + interaktivní fréza
-  Mindset.tsx       přístup, tým, záliby
+  Hero.tsx          hlavní věta a interaktivní fréza
+  Stats.tsx         výsledky v jedné větě
+  HopeToSee.tsx     hlavní projekt a články
+  Services.tsx      co umím + jak pracuju (tmavý panel)
+  Awards.tsx        ocenění v posuvné řadě
+  About.tsx         o mně, záliby, nástroje
   Footer.tsx        kontakt
-  Nav.tsx           fixní lišta, na telefonu rozbalovací menu
+  Nav.tsx           menu, po odscrollování se smrští do pilulky
   SmoothScroll.tsx  Lenis + plynulé kotvy
-  ui/               LogoMark, HeroCube, FaceCube, Router (fréza), SectionHeader, AwardList, StackTable
+  ui/               LogoMark, Router (fréza), Heading, ServiceArt, AwardList, StackTable, Icons
 lib/
-  logo.ts           geometrie a barvy loga (hlavička, ikony, náhledy pro sdílení)
-  content.ts        veškerý obsah na jednom místě (texty, ocenění, stack)
+  logo.ts           tvary loga (hlavička, ikony, náhledy pro sdílení)
+  content.ts        obsah (služby, postup, ocenění, články, stack, profil)
 ```
 
 ## Editace obsahu
@@ -53,12 +54,11 @@ Komponenty z něj jen čtou — přidání ocenění nebo řádku ve stacku nevy
 
 ## Poznámky k designu
 
-- **Barvy**: `night` pozadí, `chalk` text, `neon` #00A3FF, `neon-deep` #0057FF.
-  Horní stěna (bílá) = web, levá (tmavě modrá) = firmware, pravá (neonová) = stroje.
-- **Barva podle sekce**: `.soft` a `.rule` se odvozují z `currentColor`, takže stejný
-  seznam funguje na každém podkladu. `.on-blue` / `.on-light` / `.on-deep` / `.on-dark`
-  nastavují barvu fokusu a kontrast tlumeného textu.
-- **Typografie**: nadpisy Anton verzálkami, text Inter. Anton má vysokou diakritiku,
-  proto velké víceřádkové nadpisy potřebují řádkování aspoň 1.2, jinak Ř/Í kolidují.
-- **Pohyb**: krychle se složí při načtení, fréza vyřeže M² a pak poslouchá návštěvníka.
-- **prefers-reduced-motion**: vypíná Lenis, animace krychle i pojezd frézy.
+- **Barvy**: `chalk` pozadí, `night` text a tmavé panely, `neon` #00A3FF hlavní akcent,
+  `neon-deep` #0057FF odkazy a plochy. Neon na světlém pozadí nemá kontrast pro text.
+- **Logo**: na tmavém podkladu bílý čtverec (`tone="dark"`), na světlém černý (`tone="light"`).
+- **Mocnina**: `<Heading count={n}>` přidá k nadpisu čtvereček s počtem položek.
+- **Barva podle plochy**: `.soft` a `.rule` se odvozují z `currentColor`, takže stejný
+  seznam funguje na světlém i tmavém podkladu.
+- **Fotky** jsou jen dole na profilu, malé a tlumené.
+- **prefers-reduced-motion**: vypíná Lenis, přechody i pojezd frézy.

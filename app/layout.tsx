@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import JsonLd from "@/components/JsonLd";
 import { BIO, PROFILE, SITE_URL } from "@/lib/content";
 
-const display = Anton({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Inter({
+const sans = Host_Grotesk({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
@@ -76,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090C",
+  themeColor: "#F3F5F9",
   width: "device-width",
   initialScale: 1,
 };
@@ -87,14 +80,14 @@ export default function RootLayout({
   return (
     <html
       lang="cs"
-      className={`${display.variable} ${sans.variable}`}
+      className={sans.variable}
     >
-      <body className="bg-night text-chalk">
+      <body>
         <JsonLd />
         <SmoothScroll />
         <a
           href="#obsah"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-md focus:bg-neon focus:px-5 focus:py-2 focus:font-semibold focus:text-night"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-neon focus:px-5 focus:py-2 focus:font-semibold focus:text-night"
         >
           Přeskočit na obsah
         </a>

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type Point = { x: number; y: number };
 type Move = Point & { cut: boolean };
 
-/* The machine is drawn in the same projection as the logo cube: x runs down to
+/* The machine is drawn in isometric projection: x runs down to
    the right, y down to the left, z straight up. One unit reads as one millimetre
    and z = 0 is the top of the block. */
 const PX = 0.866;
@@ -177,14 +177,17 @@ export default function Router() {
   };
 
   return (
-    <div ref={root} className="on-dark bg-night p-5 text-chalk sm:p-8">
+    <div
+      ref={root}
+      className="on-dark relative aspect-[4/5] w-full rounded-[1.75rem] bg-night text-chalk max-lg:aspect-square"
+    >
       <svg
-        viewBox="-312 -152 692 540"
+        viewBox="-322 -152 712 540"
         role="application"
         aria-label="CNC frézka. Šipkami posouváš vřeteno a frézuješ do kvádru."
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="block w-full select-none"
+        className="absolute inset-x-0 top-[46%] w-full -translate-y-1/2 select-none"
       >
         <Box x={[-55, 375]} y={[-50, 290]} z={[-BLOCK.h - 16, -BLOCK.h]} colors={STEEL} />
         <Box x={[-48, -30]} y={[-50, 290]} z={[-BLOCK.h, -BLOCK.h + 8]} colors={METAL} />
@@ -231,15 +234,18 @@ export default function Router() {
         </g>
       </svg>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        <p className="soft">
-          <span hidden={touched}>Klepni na kvádr a fréza dojede za tebou.</span>
-          <span ref={readout} hidden={!touched} className="tabular-nums" />
-        </p>
-        <button type="button" onClick={newBlock} className="btn-outline">
-          Vložit nový kvádr
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={newBlock}
+        className="absolute right-4 top-4 rounded-full bg-white/10 px-4 py-2.5 text-[15px] font-medium transition-colors hover:bg-white/20"
+      >
+        Nový kvádr
+      </button>
+
+      <p className="absolute -left-3 bottom-8 rounded-full bg-white px-5 py-3 text-[15px] font-medium text-night shadow-float sm:-left-6">
+        <span hidden={touched}>Klepni na kvádr, fréza dojede</span>
+        <span ref={readout} hidden={!touched} className="tabular-nums" />
+      </p>
     </div>
   );
 }

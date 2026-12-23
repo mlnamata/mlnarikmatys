@@ -12,7 +12,7 @@ export default function StackTable({ className = "" }: { className?: string }) {
       {STACK_GROUPS.map((group) => (
         <div key={group.id} className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
-            <h3 className="display text-[clamp(1.8rem,3vw,2.5rem)] leading-[1.15]">{group.title}</h3>
+            <h3 className="title text-[clamp(1.8rem,3vw,2.5rem)] leading-[1.1]">{group.title}</h3>
             <p className="soft mt-3 max-w-[36ch] leading-relaxed">{group.note}</p>
           </div>
           <dl>
